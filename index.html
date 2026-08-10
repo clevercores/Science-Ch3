@@ -1,0 +1,2263 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<title>Food and Health — 5th Grade Science Interactive Suite</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root, [data-theme="light"] {
+    --system-bg: #F2F2F7;
+    --system-bg-secondary: #FFFFFF;
+    --system-grouped-bg: #E5E5EA;
+    --glass-bg: rgba(255, 255, 255, 0.88);
+    --glass-border: rgba(0, 0, 0, 0.08);
+    --text-primary: #1C1C1E;
+    --text-secondary: #8E8E93;
+    --text-tertiary: #C7C7CC;
+    
+    /* Apple SF Green / Emerald Palette for Health & Food */
+    --apple-teal: #34C759;
+    --apple-teal-deep: #248A3D;
+    --apple-teal-soft: rgba(52, 199, 89, 0.14);
+    --success: #34C759;
+    --success-deep: #248A3D;
+    --success-soft: rgba(52, 199, 89, 0.14);
+    --apple-red: #FF3B30;
+    --apple-red-deep: #C42B1C;
+    --apple-red-soft: rgba(255, 59, 48, 0.12);
+    --apple-orange: #FF9500;
+    --apple-indigo: #5856D6;
+
+    --card-bg: #FFFFFF;
+    --card-border: rgba(0, 0, 0, 0.06);
+    --shadow-subtle: 0 4px 16px rgba(0, 0, 0, 0.04);
+    --shadow-elevated: 0 12px 32px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+    --shadow-modal: 0 24px 48px rgba(0, 0, 0, 0.18);
+    
+    --radius-xl: 22px;
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --radius-pill: 999px;
+    --vh: 1vh;
+  }
+
+  [data-theme="dark"] {
+    --system-bg: #1C1C1E;
+    --system-bg-secondary: #2C2C2E;
+    --system-grouped-bg: #3A3A3C;
+    --glass-bg: rgba(44, 44, 46, 0.88);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --text-primary: #F2F2F7;
+    --text-secondary: #8E8E93;
+    --text-tertiary: #48484A;
+
+    --apple-teal: #30D158;
+    --apple-teal-deep: #30D158;
+    --apple-teal-soft: rgba(48, 209, 88, 0.22);
+    --success: #30D158;
+    --success-deep: #30D158;
+    --success-soft: rgba(48, 209, 88, 0.22);
+    --apple-red: #FF453A;
+    --apple-red-deep: #FF6961;
+    --apple-red-soft: rgba(255, 69, 58, 0.22);
+    --apple-orange: #FF9F0A;
+    --apple-indigo: #5E5CE6;
+
+    --card-bg: #2C2C2E;
+    --card-border: rgba(255, 255, 255, 0.12);
+    --shadow-subtle: 0 4px 16px rgba(0, 0, 0, 0.3);
+    --shadow-elevated: 0 12px 32px rgba(0, 0, 0, 0.5);
+    --shadow-modal: 0 24px 48px rgba(0, 0, 0, 0.7);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+  html, body { height: 100%; margin: 0; padding: 0; background-color: var(--system-bg); color: var(--text-primary); }
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    height: calc(var(--vh, 1vh) * 100);
+    overflow: hidden;
+    position: fixed; inset: 0; width: 100%;
+    display: flex; justify-content: center; align-items: center;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  input, textarea { user-select: text; font-family: inherit; }
+  button { font-family: inherit; border: none; background: none; cursor: pointer; padding: 0; color: inherit; }
+
+  .app {
+    display: flex; flex-direction: column;
+    height: 100%; width: 100%; max-width: 480px; margin: 0 auto;
+    position: relative; background: var(--system-bg);
+    box-shadow: var(--shadow-elevated); overflow: hidden;
+  }
+
+  /* Top Navigation Bar */
+  .topbar {
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 8px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(28px) saturate(1.8);
+    -webkit-backdrop-filter: blur(28px) saturate(1.8);
+    border-bottom: 0.5px solid var(--glass-border);
+    position: relative; z-index: 30;
+  }
+  .topbar-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .topbar-title-wrap { flex: 1; min-width: 0; }
+  .app-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--apple-teal); margin: 0 0 2px; }
+  .app-title { font-size: 15.5px; font-weight: 700; letter-spacing: -0.022em; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .icon-group { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .icon-btn {
+    width: 34px; height: 34px; border-radius: var(--radius-pill);
+    background: var(--apple-teal-soft); color: var(--apple-teal);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.2s;
+  }
+  .icon-btn:active { transform: scale(0.92); opacity: 0.8; }
+  .icon-btn.mic-active { background: var(--apple-teal); color: #FFFFFF; }
+  .icon-btn svg { width: 17px; height: 17px; stroke: currentColor; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Gamified HUD */
+  .stat-row { display: flex; gap: 6px; margin-top: 8px; }
+  .stat {
+    flex: 1; display: flex; align-items: center; justify-content: center; gap: 4px;
+    background: var(--card-bg); border: 0.5px solid var(--card-border);
+    border-radius: var(--radius-pill); padding: 5px 8px; box-shadow: var(--shadow-subtle);
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s;
+  }
+  .stat-icon { font-size: 13px; line-height: 1; }
+  .stat span:last-child { font-weight: 700; font-size: 12.5px; font-family: 'JetBrains Mono', monospace; color: var(--text-primary); }
+  .stat.streak.hot { border-color: var(--apple-orange); background: rgba(255, 149, 0, 0.08); }
+  .stat.streak.hot .stat-icon { animation: flamePulse 1.2s infinite ease-in-out alternate; }
+  @keyframes flamePulse { 0% { transform: scale(1); } 100% { transform: scale(1.22); } }
+  
+  .stat.timer-stat { border-color: var(--apple-teal); background: var(--apple-teal-soft); display: flex; }
+  .stat.timer-stat.warning { border-color: var(--apple-red); background: var(--apple-red-soft); animation: timerPulse 0.8s infinite ease-in-out alternate; }
+  @keyframes timerPulse { 0% { transform: scale(1); } 100% { transform: scale(1.05); } }
+  .stat.power.usable { border-color: var(--apple-indigo); background: rgba(88, 86, 214, 0.08); cursor: pointer; }
+  .stat.power.usable:active { transform: scale(0.94); }
+  .stat.power:not(.usable) { opacity: 0.55; }
+  .opt.power-removed { opacity: 0.35; text-decoration: line-through; pointer-events: none; }
+
+  /* Section Navigation Tabs */
+  .section-nav-tabs { display: flex; gap: 4px; margin-top: 8px; background: var(--system-grouped-bg); padding: 3px; border-radius: var(--radius-lg); }
+  .sec-tab-btn {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 5px 2px; border-radius: 12px; background: transparent; color: var(--text-secondary);
+    transition: background 0.2s, color 0.2s, transform 0.1s; cursor: pointer;
+  }
+  .sec-tab-btn:active { transform: scale(0.97); }
+  .sec-tab-btn.active { background: var(--card-bg); color: var(--apple-teal-deep); box-shadow: var(--shadow-subtle); }
+  .sec-tab-label { font-size: 10px; font-weight: 700; letter-spacing: 0.02em; }
+  .sec-tab-score { font-size: 9.5px; font-weight: 700; font-family: 'JetBrains Mono', monospace; opacity: 0.85; margin-top: 1px; }
+
+  .progress-track { margin-top: 8px; height: 4px; border-radius: var(--radius-pill); background: var(--system-grouped-bg); overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: var(--apple-teal); border-radius: var(--radius-pill); transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+
+  /* Stage Container */
+  .stage {
+    flex: 1; position: relative; padding: 10px 10px 4px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden;
+    touch-action: none;
+  }
+  .card-slot { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; }
+
+  .card {
+    position: absolute; inset: 0;
+    background: var(--card-bg); border-radius: var(--radius-xl);
+    border: 0.5px solid var(--card-border); box-shadow: var(--shadow-elevated);
+    padding: 14px 16px; display: flex; flex-direction: column;
+    will-change: transform; overflow: hidden;
+  }
+  .card.behind {
+    z-index: 1; pointer-events: none;
+    transform: scale(0.95) translateY(-8px); opacity: 0.45;
+  }
+  .card.active { z-index: 2; transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s; }
+
+  .card-header-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; flex-shrink: 0; }
+  .card-tag {
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
+    color: var(--text-secondary); display: flex; align-items: center; gap: 6px;
+  }
+  .card-tag .tag-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+  
+  .play-pause-btn {
+    width: 32px; height: 32px; border-radius: var(--radius-pill);
+    background: var(--apple-teal-soft); color: var(--apple-teal);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: transform 0.15s, background 0.2s, color 0.2s;
+  }
+  .play-pause-btn:active { transform: scale(0.92); }
+  .play-pause-btn.playing { background: var(--apple-teal); color: #FFFFFF; }
+  .play-pause-btn svg { width: 14px; height: 14px; fill: currentColor; }
+
+  .card-qtext { font-size: 14.5px; font-weight: 700; line-height: 1.35; letter-spacing: -0.015em; color: var(--text-primary); margin: 0 0 8px; flex-shrink: 0; }
+  .card-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; padding-right: 2px; }
+
+  /* Option Buttons Styling */
+  .opt-wrap { display: flex; flex-direction: column; gap: 3px; width: 100%; }
+  .opt {
+    border: 0.5px solid var(--card-border); background: var(--system-bg); text-align: left; padding: 9px 12px;
+    border-radius: var(--radius-lg); cursor: pointer; font-size: 13px; font-weight: 500;
+    color: var(--text-primary); width: 100%; display: flex; align-items: center; gap: 10px;
+    transition: transform 0.15s, border-color 0.2s, background 0.2s; position: relative;
+  }
+  .opt:hover { border-color: var(--apple-teal); }
+  .opt-letter {
+    width: 22px; height: 22px; border-radius: var(--radius-pill); background: var(--system-grouped-bg); color: var(--text-secondary);
+    font-weight: 700; font-size: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .opt:active { transform: scale(0.98); }
+  .opt.correct { background: var(--apple-teal-soft); border-color: var(--apple-teal); color: var(--apple-teal-deep); font-weight: 700; }
+  .opt.correct .opt-letter { background: var(--apple-teal); color: #FFFFFF; }
+  .opt.wrong { background: var(--apple-red-soft); border-color: var(--apple-red); color: var(--apple-red-deep); font-weight: 700; }
+  .opt.wrong .opt-letter { background: var(--apple-red); color: #FFFFFF; }
+  .opt:disabled, .opt.locked { pointer-events: none; }
+
+  .tf-grid { display: flex; gap: 8px; margin-top: 2px; }
+  .tf-wrap { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+  .tf-opt { width: 100%; padding: 10px 8px; border-radius: var(--radius-lg); border: 0.5px solid var(--card-border); background: var(--system-bg); font-weight: 600; font-size: 13px; color: var(--text-primary); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .tf-opt span.tf-emoji { font-size: 15px; }
+  .tf-opt:active { transform: scale(0.97); }
+  .tf-opt.correct { background: var(--apple-teal-soft); border-color: var(--apple-teal); color: var(--apple-teal-deep); }
+  .tf-opt.wrong { background: var(--apple-red-soft); border-color: var(--apple-red); color: var(--apple-red-deep); }
+
+  /* Mobile Voice & Type Input Area */
+  .fill-input-container { position: relative; width: 100%; display: flex; align-items: center; }
+  .fill-input {
+    border: 1px solid var(--card-border); border-radius: var(--radius-md); background: var(--system-bg); font-size: 13px;
+    padding: 9px 38px 9px 10px; color: var(--text-primary); outline: none; width: 100%; transition: border-color 0.2s;
+  }
+  .fill-input:focus { border-color: var(--apple-teal); background: var(--card-bg); }
+  .fill-input.correct { border-color: var(--apple-teal); background: var(--apple-teal-soft); color: var(--apple-teal-deep); font-weight: 600; }
+  .fill-input.wrong { border-color: var(--apple-red); background: var(--apple-red-soft); color: var(--apple-red-deep); font-weight: 600; }
+  
+  .sa-textarea {
+    width: 100%; min-height: 72px; border: 1px solid var(--card-border); border-radius: var(--radius-md);
+    background: var(--system-bg); font-size: 12.5px; padding: 8px 38px 8px 8px; color: var(--text-primary);
+    outline: none; resize: none; transition: border-color 0.2s;
+  }
+  .sa-textarea:focus { border-color: var(--apple-teal); background: var(--card-bg); }
+
+  .input-mic-btn {
+    position: absolute; right: 6px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--apple-teal-soft); color: var(--apple-teal);
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    transition: transform 0.15s, background 0.2s, color 0.2s;
+  }
+  .input-mic-btn:active { transform: scale(0.9); }
+  .input-mic-btn.recording { background: var(--apple-red); color: #FFFFFF; animation: micPulse 1.1s ease-in-out infinite; }
+  @keyframes micPulse { 0% { transform: scale(1); } 50% { transform: scale(1.15); } 100% { transform: scale(1); } }
+
+  .fill-check-btn {
+    background: var(--apple-teal); color: #FFFFFF; border: none; font-weight: 600; font-size: 13px;
+    padding: 9px; border-radius: var(--radius-md); cursor: pointer; transition: background 0.2s; margin-top: 4px; width: 100%;
+  }
+  .fill-check-btn:active { opacity: 0.88; }
+
+  .sa-mode-selector { display: flex; gap: 6px; margin-bottom: 6px; }
+  .sa-mode-btn {
+    flex: 1; padding: 6px 8px; border-radius: var(--radius-md); border: 0.5px solid var(--card-border);
+    background: var(--system-bg); font-size: 11px; font-weight: 700; color: var(--text-secondary);
+    display: flex; align-items: center; justify-content: center; gap: 4px; cursor: pointer;
+  }
+  .sa-mode-btn.active { background: var(--apple-teal-soft); border-color: var(--apple-teal); color: var(--apple-teal); }
+
+  .sa-select-container { display: flex; flex-direction: column; gap: 6px; width: 100%; margin-top: 2px; }
+  .sa-instruction { font-size: 11px; font-weight: 700; color: var(--apple-teal); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 2px; }
+  .sa-chip {
+    border: 1px solid var(--card-border); background: var(--system-bg); padding: 9px 11px;
+    border-radius: var(--radius-md); cursor: pointer; font-size: 12px; line-height: 1.4;
+    color: var(--text-primary); display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    transition: border-color 0.2s, background 0.2s, transform 0.12s;
+  }
+  .sa-chip:active { transform: scale(0.98); }
+  .sa-chip.selected { border-color: var(--apple-teal); background: var(--apple-teal-soft); color: var(--apple-teal-deep); font-weight: 600; }
+  .sa-chip.correct { border-color: var(--apple-teal); background: var(--apple-teal-soft); color: var(--apple-teal-deep); font-weight: 700; }
+  .sa-chip.wrong { border-color: var(--apple-red); background: var(--apple-red-soft); color: var(--apple-red-deep); font-weight: 700; }
+  
+  .sa-chip-icon {
+    width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--text-tertiary);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: var(--card-bg);
+  }
+  .sa-chip.selected .sa-chip-icon, .sa-chip.correct .sa-chip-icon { border-color: var(--apple-teal); background: var(--apple-teal); color: #FFFFFF; }
+  .sa-chip.wrong .sa-chip-icon { border-color: var(--apple-red); background: var(--apple-red); color: #FFFFFF; }
+  .sa-chip-icon svg { width: 11px; height: 11px; stroke: currentColor; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+  .sa-revealed-box {
+    background: var(--apple-teal-soft); border-left: 3.5px solid var(--apple-teal); border-radius: var(--radius-md);
+    padding: 10px 12px; font-size: 12px; color: var(--apple-teal-deep); line-height: 1.45; margin-top: 6px; display: none;
+  }
+  .sa-revealed-box.show { display: block; }
+  .sa-revealed-box ol { margin: 4px 0 0; padding-left: 18px; }
+
+  /* Writing Pad Floating ICON ONLY Trigger */
+  .floating-pad-trigger {
+    position: absolute; right: 16px; bottom: 74px; z-index: 25;
+    background: var(--apple-indigo); color: #FFFFFF; width: 44px; height: 44px;
+    border-radius: 50%; box-shadow: var(--shadow-elevated);
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s;
+  }
+  .floating-pad-trigger:active { transform: scale(0.92); }
+  .floating-pad-trigger svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2.2; fill: none; }
+
+  /* Navigation & Bottom Tab Bar */
+  .bottom-controls {
+    flex-shrink: 0; display: flex; flex-direction: column;
+    background: var(--glass-bg);
+    backdrop-filter: blur(28px) saturate(1.8); -webkit-backdrop-filter: blur(28px) saturate(1.8);
+    border-top: 0.5px solid var(--glass-border);
+    position: relative; z-index: 40;
+  }
+  .navbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 6px 16px 2px;
+  }
+  .nav-fab {
+    width: 36px; height: 36px; border-radius: var(--radius-pill); background: var(--card-bg);
+    color: var(--text-primary); display: flex; align-items: center; justify-content: center;
+    cursor: pointer; border: 0.5px solid var(--card-border); flex-shrink: 0;
+    box-shadow: var(--shadow-subtle); transition: transform 0.15s, background 0.15s, color 0.15s;
+  }
+  .nav-fab svg { width: 16px; height: 16px; }
+  .nav-fab:active { transform: scale(0.92); }
+  .nav-fab.next.ready { background: var(--apple-teal); color: #FFFFFF; border-color: var(--apple-teal); box-shadow: 0 4px 14px rgba(52, 199, 89, 0.32); }
+  .nav-fab.locked { opacity: 0.35; pointer-events: none; }
+  .qcounter {
+    font-weight: 700; font-size: 11.5px; color: var(--text-primary);
+    background: var(--card-bg); border: 0.5px solid var(--card-border); border-radius: var(--radius-pill);
+    padding: 4px 12px; box-shadow: var(--shadow-subtle); font-family: 'JetBrains Mono', monospace;
+  }
+
+  .tabbar {
+    display: flex; align-items: center; justify-content: space-around;
+    padding: 4px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+  .tab-btn {
+    border: none; background: none; color: var(--text-secondary); cursor: pointer;
+    padding: 6px 16px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    font-size: 10px; font-weight: 600; transition: color 0.15s, transform 0.15s; min-width: 68px;
+  }
+  .tab-btn svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .tab-btn:active { transform: scale(0.92); }
+  .tab-btn.active { color: var(--apple-teal); }
+
+  /* Toast Overlay */
+  .toast {
+    position: fixed; left: 50%; bottom: 95px; transform: translateX(-50%) translateY(10px);
+    background: var(--text-primary); color: var(--system-bg); font-size: 12px; font-weight: 600;
+    padding: 8px 16px; border-radius: var(--radius-pill); box-shadow: var(--shadow-modal);
+    opacity: 0; pointer-events: none; z-index: 90; max-width: 84%; text-align: center;
+    transition: opacity 0.25s, transform 0.25s;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  #floatLayer { position: fixed; inset: 0; pointer-events: none; z-index: 95; }
+  .float-pt { position: absolute; font-weight: 800; font-size: 14px; animation: floatUp 0.9s ease forwards; }
+  @keyframes floatUp { 0% { opacity: 0; transform: translateY(6px) scale(0.8); } 15% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-34px) scale(1); } }
+
+  /* Settings Sheet */
+  .sheet-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.4); opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 98; }
+  .sheet-backdrop.show { opacity: 1; pointer-events: auto; }
+  .settings-sheet {
+    position: fixed; left: 50%; bottom: 0; transform: translate(-50%, 100%);
+    width: 100%; max-width: 480px; background: var(--card-bg); color: var(--text-primary);
+    border-radius: 28px 28px 0 0; padding: 12px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+    z-index: 99; transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    max-height: 85vh; overflow-y: auto; box-shadow: var(--shadow-modal);
+  }
+  .settings-sheet.show { transform: translate(-50%, 0); }
+  .sheet-handle { width: 36px; height: 5px; background: var(--text-tertiary); border-radius: var(--radius-pill); margin: 6px auto 16px; }
+  .sheet-title { font-weight: 700; font-size: 18px; margin: 0 0 2px; }
+  .sheet-sub { font-size: 12px; color: var(--text-secondary); margin: 0 0 16px; }
+
+  .settings-group {
+    background: var(--system-bg); border-radius: var(--radius-lg); border: 0.5px solid var(--card-border);
+    padding: 4px 14px; margin-bottom: 12px;
+  }
+  .settings-group-title { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); margin: 10px 0 4px; }
+  
+  .setting-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 0; border-bottom: 0.5px solid var(--card-border);
+  }
+  .setting-row:last-of-type { border-bottom: none; }
+  .setting-label { font-weight: 600; font-size: 13.5px; color: var(--text-primary); display: flex; align-items: center; gap: 8px; }
+  .setting-desc { font-size: 11px; color: var(--text-secondary); margin-top: 2px; line-height: 1.3; }
+
+  .toggle {
+    width: 46px; height: 26px; border-radius: var(--radius-pill); background: var(--system-grouped-bg); position: relative; cursor: pointer; flex-shrink: 0; border: none; transition: background 0.25s;
+  }
+  .toggle::after { content: ''; position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 2px 4px rgba(0,0,0,0.2); transition: left 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+  .toggle.on { background: var(--apple-teal); }
+  .toggle.on::after { left: 22px; }
+
+  .voice-select {
+    width: 100%; margin-top: 6px; border: 1px solid var(--card-border); border-radius: var(--radius-md); background: var(--card-bg);
+    color: var(--text-primary); font-size: 12.5px; padding: 8px; outline: none;
+  }
+
+  .theme-row { display: flex; gap: 8px; margin: 6px 0 8px; }
+  .theme-opt {
+    flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px;
+    border: 1px solid var(--card-border); border-radius: var(--radius-md); background: var(--card-bg); cursor: pointer;
+    font-weight: 600; font-size: 12.5px; color: var(--text-secondary); transition: all 0.2s;
+  }
+  .theme-opt svg { width: 15px; height: 15px; stroke: currentColor; stroke-width: 2; fill: none; }
+  .theme-opt.active { border-color: var(--apple-teal); color: var(--apple-teal); background: var(--apple-teal-soft); }
+
+  .reset-btn {
+    width: 100%; margin-top: 4px; background: none; border: 1px dashed var(--apple-red); color: var(--apple-red);
+    font-weight: 700; font-size: 13.5px; padding: 10px; border-radius: var(--radius-lg); cursor: pointer; transition: background 0.2s;
+  }
+  .reset-btn:active { background: var(--apple-red-soft); }
+
+  /* Modals */
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(8px); opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .modal-backdrop.show { opacity: 1; pointer-events: auto; }
+  .modal-card { background: var(--card-bg); color: var(--text-primary); border-radius: 22px; width: 100%; max-width: 380px; padding: 20px; box-shadow: var(--shadow-modal); border: 0.5px solid var(--card-border); }
+  .modal-title { font-weight: 700; font-size: 17px; margin: 0 0 4px; }
+  .modal-desc { font-size: 12.5px; color: var(--text-secondary); margin: 0 0 16px; line-height: 1.4; }
+  .modal-btn-group { display: flex; flex-direction: column; gap: 8px; }
+  .modal-btn {
+    width: 100%; padding: 12px; border-radius: var(--radius-md); font-weight: 600; font-size: 13.5px; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .modal-btn.primary { background: var(--apple-teal); color: #FFFFFF; }
+  .modal-btn.secondary { background: var(--system-bg); color: var(--text-primary); border: 0.5px solid var(--card-border); }
+  .modal-btn.danger { background: var(--apple-red); color: #FFFFFF; }
+  .modal-btn.cancel { background: none; color: var(--text-secondary); }
+
+  /* Deck Complete View */
+  .complete-screen {
+    position: fixed; inset: 0; z-index: 80; display: none; align-items: center; justify-content: center;
+    background: var(--system-bg); padding: 30px 24px; text-align: center; overflow: hidden;
+  }
+  .complete-screen.show { display: flex; }
+  .complete-inner { max-width: 380px; width: 100%; position: relative; z-index: 2; }
+  .complete-emoji { font-size: 44px; margin-bottom: 4px; }
+  .complete-title { font-weight: 800; font-size: 22px; letter-spacing: -0.02em; color: var(--text-primary); margin: 0 0 4px; }
+  .complete-sub { font-size: 13.5px; color: var(--text-secondary); margin: 0 0 20px; }
+  .complete-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+  .complete-stat { background: var(--card-bg); border: 0.5px solid var(--card-border); border-radius: var(--radius-lg); padding: 12px 10px; box-shadow: var(--shadow-subtle); }
+  .complete-stat .cs-val { font-weight: 700; font-size: 18px; color: var(--apple-teal); font-family: 'JetBrains Mono', monospace; }
+  .complete-stat .cs-label { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); margin-top: 2px; }
+  .replay-btn {
+    background: var(--apple-teal); color: #FFFFFF; border: none; font-weight: 700; font-size: 14.5px;
+    padding: 13px 26px; border-radius: var(--radius-pill); cursor: pointer; box-shadow: 0 4px 16px rgba(52, 199, 89, 0.32);
+  }
+
+  /* Revision Screen */
+  .review-screen {
+    position: fixed; inset: 0; z-index: 70; background: var(--system-bg);
+    display: none; flex-direction: column; max-width: 480px; margin: 0 auto;
+  }
+  .review-screen.show { display: flex; }
+  .rev-toolbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 16px; background: var(--glass-bg); backdrop-filter: blur(28px); border-bottom: 0.5px solid var(--glass-border);
+  }
+  .rev-toggle-btn {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600;
+    padding: 6px 12px; border-radius: var(--radius-pill); border: 0.5px solid var(--card-border);
+    background: var(--card-bg); color: var(--text-primary); cursor: pointer;
+    transition: background 0.15s, transform 0.12s;
+  }
+  .rev-toggle-btn:active { transform: scale(0.95); }
+  .rev-toggle-btn.hidden-mode { background: var(--apple-red-soft); border-color: var(--apple-red); color: var(--apple-red-deep); }
+
+  .review-body { flex: 1; overflow-y: auto; padding: 14px 14px 24px; }
+  .review-body.answers-hidden .ri-ans { display: none; }
+  .review-item.revealed .ri-ans { display: flex !important; }
+  .ri-reveal-hint {
+    display: none; font-size: 11.5px; font-weight: 600; color: var(--apple-teal); cursor: pointer;
+    padding: 6px 10px; background: var(--apple-teal-soft); border-radius: var(--radius-md); margin-top: 6px; text-align: center;
+  }
+  .review-body.answers-hidden .ri-reveal-hint { display: block; }
+  .review-item.revealed .ri-reveal-hint { display: none; }
+
+  .review-item {
+    background: var(--card-bg); border-radius: var(--radius-lg); padding: 12px 14px; margin-bottom: 10px; color: var(--text-primary);
+    border: 0.5px solid var(--card-border); box-shadow: var(--shadow-subtle);
+  }
+  .review-item .ri-q { font-weight: 600; font-size: 13.5px; line-height: 1.38; margin: 0 0 6px; display: flex; gap: 8px; align-items: flex-start; }
+  .review-item .ri-num {
+    flex-shrink: 0; width: 20px; height: 20px; border-radius: 6px; background: var(--system-grouped-bg); color: var(--text-secondary);
+    font-size: 10.5px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+  }
+  .review-item .ri-ans {
+    font-size: 12.5px; line-height: 1.4; background: var(--apple-teal-soft); border-left: 3px solid var(--apple-teal); border-radius: var(--radius-md);
+    padding: 8px 10px; color: var(--apple-teal-deep); display: flex; flex-direction: column; gap: 4px;
+  }
+
+  /* FULL-SCREEN HANDWRITING PAD OVERLAY */
+  .hw-overlay {
+    position: fixed; inset: 0; z-index: 150; background: var(--system-bg);
+    display: flex; flex-direction: column; opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+  }
+  .hw-overlay.show { opacity: 1; pointer-events: auto; }
+  .hw-panel {
+    width: 100%; height: 100%; background: var(--card-bg); border-radius: 0; overflow: hidden;
+    display: flex; flex-direction: column; padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .hw-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; border-bottom: 0.5px solid var(--card-border); background: var(--glass-bg); backdrop-filter: blur(20px); }
+  .hw-title { font-weight: 800; font-size: 17px; color: var(--text-primary); display: flex; align-items: center; gap: 8px; }
+  .hw-icon-btn {
+    width: 36px; height: 36px; border-radius: 50%; border: 0.5px solid var(--card-border);
+    background: var(--system-bg); color: var(--text-primary); display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: transform 0.12s, background 0.15s; flex-shrink: 0;
+  }
+  .hw-icon-btn:active { transform: scale(0.9); }
+  .hw-icon-btn.primary { background: var(--apple-teal); color: #FFFFFF; }
+  .hw-icon-btn svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+  .hw-canvas-wrap {
+    flex: 1; position: relative; background:
+      repeating-linear-gradient(var(--card-bg), var(--card-bg) 31px, var(--card-border) 32px);
+    touch-action: none; overflow: hidden;
+  }
+  .hw-canvas-container { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hw-canvas-container canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: none; }
+  
+  .hw-tools { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 0.5px solid var(--card-border); background: var(--glass-bg); backdrop-filter: blur(20px); }
+  .hw-colors { display: flex; gap: 10px; }
+  .hw-color { width: 28px; height: 28px; border-radius: 50%; border: 2.5px solid transparent; cursor: pointer; padding: 0; }
+  .hw-color.active { border-color: var(--text-primary); transform: scale(1.1); }
+  .hw-actions { display: flex; gap: 10px; align-items: center; }
+
+  /* Printable Sheet Styles */
+  .print-sheet { display: none; }
+  @media print {
+    body { background: #FFFFFF !important; color: #000000 !important; position: static !important; height: auto !important; overflow: visible !important; }
+    body > * { display: none !important; }
+    body > .print-sheet { display: block !important; }
+    .print-sheet { max-width: 720px; margin: 0 auto; padding: 20px; font-family: sans-serif; color: #111111; }
+    .ps-title { font-weight: 800; font-size: 22px; margin: 0 0 4px; text-transform: uppercase; letter-spacing: -0.01em; }
+    .ps-sub { font-weight: 700; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #34C759; margin: 0 0 24px; border-bottom: 2px solid #34C759; padding-bottom: 6px; }
+    .ps-section-head { font-weight: 700; font-size: 14px; margin: 18px 0 8px; color: #1C1C1E; background: #F2F2F7; padding: 6px 10px; border-radius: 6px; }
+    .ps-item { break-inside: avoid; margin-bottom: 12px; }
+    .ps-q { font-weight: 600; font-size: 13px; line-height: 1.4; margin: 0; }
+    .ps-num { color: #34C759; font-weight: 700; margin-right: 4px; }
+    .ps-ans { font-size: 12px; color: #248A3D; margin-top: 4px; font-weight: 600; }
+    .ps-ans ol { margin: 2px 0; padding-left: 18px; }
+    .ps-line { font-size: 12px; color: #8E8E93; margin-top: 6px; }
+    .ps-options { margin-top: 4px; padding-left: 14px; font-size: 12px; color: #444; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app" id="appQuizView">
+
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="topbar-title-wrap">
+        <p class="app-eyebrow">Theme 3 · Food and Health</p>
+        <div class="app-title" id="moduleTitle">Module 1: Nutrients & Diet</div>
+      </div>
+      <div class="icon-group">
+        <!-- Universal Voice Enable Button -->
+        <button class="icon-btn" id="topVoiceActivateBtn" aria-label="Activate Voice Mic Permissions">
+          <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line></svg>
+        </button>
+        <button class="icon-btn" id="topPrintBtn" aria-label="Print Worksheet">
+          <svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+        </button>
+        <button class="icon-btn" id="topThemeBtn" aria-label="Toggle Theme">
+          <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+        <button class="icon-btn" id="topSettingsBtn" aria-label="Settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Gamified HUD -->
+    <div class="stat-row">
+      <div class="stat streak" id="streakStat"><span class="stat-icon">🔥</span><span id="streakVal">0</span></div>
+      <div class="stat points" id="pointsStat"><span class="stat-icon">⭐</span><span id="pointsVal">0</span></div>
+      <div class="stat power" id="powerStat" role="button" aria-label="Use power-up to remove a wrong option" tabindex="0"><span class="stat-icon">⚡</span><span id="powerVal">0</span></div>
+      <div class="stat timer-stat" id="timerStat"><span class="stat-icon">⏱️</span><span id="timerVal">30s</span></div>
+    </div>
+
+    <!-- SECTION NAVIGATION TABS WITH ATTEMPTED SCORES -->
+    <nav class="section-nav-tabs" id="sectionNavTabs">
+      <button class="sec-tab-btn active" id="secTab0" onclick="switchModule(0)">
+        <span class="sec-tab-label">Module 1</span>
+        <span class="sec-tab-score" id="secScore0">0/15</span>
+      </button>
+      <button class="sec-tab-btn" id="secTab1" onclick="switchModule(1)">
+        <span class="sec-tab-label">Module 2</span>
+        <span class="sec-tab-score" id="secScore1">0/16</span>
+      </button>
+      <button class="sec-tab-btn" id="secTab2" onclick="switchModule(2)">
+        <span class="sec-tab-label">Module 3</span>
+        <span class="sec-tab-score" id="secScore2">0/16</span>
+      </button>
+    </nav>
+
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="card-slot" id="cardSlot"></div>
+    
+    <!-- Writing Pad ICON ONLY Floating Button -->
+    <button class="floating-pad-trigger" id="floatingPadBtn" aria-label="Open Full Screen Writing Pad">
+      <svg viewBox="0 0 24 24"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+    </button>
+  </main>
+
+  <div class="bottom-controls">
+    <div class="navbar">
+      <button class="nav-fab prev" id="prevBtn" aria-label="Previous question">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+      </button>
+      <div class="qcounter" id="qCounter">Q1 / 15</div>
+      <button class="nav-fab next" id="nextBtn" aria-label="Next question">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
+      </button>
+    </div>
+
+    <nav class="tabbar">
+      <button class="tab-btn active" id="tabQuiz" aria-label="Quiz Mode">
+        <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+        <span>Quiz</span>
+      </button>
+
+      <button class="tab-btn" id="tabRevision" aria-label="Revision Mode">
+        <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"></path><path d="M6 12v5c0 1.5 2.5 3 6 3s6-1.5 6-3v-5"></path></svg>
+        <span>Revision</span>
+      </button>
+
+      <button class="tab-btn" id="tabReset" aria-label="Reset Progress">
+        <svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+        <span>Reset</span>
+      </button>
+    </nav>
+  </div>
+</div>
+
+<!-- Revision Screen -->
+<div class="review-screen" id="reviewScreen">
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="topbar-title-wrap">
+        <p class="app-eyebrow">Revision Guide</p>
+        <div class="app-title">Food and Health Study Guide</div>
+      </div>
+      <div class="icon-group">
+        <button class="icon-btn" id="reviewPrintBtn" aria-label="Print Worksheet">
+          <svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+        </button>
+        <button class="icon-btn" id="reviewThemeBtn" aria-label="Toggle Theme">
+          <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+        <button class="icon-btn" id="reviewSettingsBtn" aria-label="Settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="rev-toolbar">
+    <button class="rev-toggle-btn" id="revAnsToggleBtn">
+      <svg id="revAnsIcon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+      <span id="revAnsText">Hide Answers</span>
+    </button>
+    <button class="rev-toggle-btn" id="rtabPlay">
+      <svg id="rplayIcon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+      <span id="rplayText">Listen All</span>
+    </button>
+  </div>
+
+  <div class="review-body" id="reviewBody"></div>
+
+  <nav class="tabbar">
+    <button class="tab-btn" id="rtabQuiz" aria-label="Quiz Mode">
+      <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+      <span>Quiz</span>
+    </button>
+
+    <button class="tab-btn active" id="rtabRevision" aria-label="Revision Mode">
+      <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"></path><path d="M6 12v5c0 1.5 2.5 3 6 3s6-1.5 6-3v-5"></path></svg>
+      <span>Revision</span>
+    </button>
+
+    <button class="tab-btn" id="rtabReset" aria-label="Reset Progress">
+      <svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+      <span>Reset</span>
+    </button>
+  </nav>
+</div>
+
+<div id="floatLayer"></div>
+<div class="toast" id="toast"></div>
+
+<!-- Settings Sheet -->
+<div class="sheet-backdrop" id="sheetBackdrop"></div>
+<div class="settings-sheet" id="settingsSheet" role="dialog" aria-label="Settings">
+  <div class="sheet-handle"></div>
+  <p class="sheet-title">Settings</p>
+  <p class="sheet-sub">Customize theme, speech, timer duration &amp; print options.</p>
+
+  <div class="settings-group">
+    <div class="settings-group-title">Voice Dictation Permissions</div>
+    <div class="setting-row">
+      <div>
+        <div class="setting-label">Activate Microphone</div>
+        <div class="setting-desc">Enable voice-to-text dictation input permissions.</div>
+      </div>
+      <button class="fill-check-btn" id="sheetVoiceActivateBtn" style="width:auto; padding:6px 14px; margin:0;">Enable Mic</button>
+    </div>
+  </div>
+
+  <div class="settings-group">
+    <div class="settings-group-title">Appearance</div>
+    <div class="theme-row">
+      <button class="theme-opt" id="themeOptLight" data-theme-opt="light">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"></path></svg>
+        Bright
+      </button>
+      <button class="theme-opt" id="themeOptDark" data-theme-opt="dark">
+        <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        Dark Grey
+      </button>
+    </div>
+  </div>
+
+  <div class="settings-group">
+    <div class="settings-group-title">Timer &amp; Gameplay Controls</div>
+    <div class="setting-row">
+      <div>
+        <div class="setting-label">Top Timer (Default)</div>
+        <div class="setting-desc">Toggle top countdown timer display.</div>
+      </div>
+      <button class="toggle on" id="toggleTimer" role="switch" aria-checked="true"></button>
+    </div>
+    <div class="setting-row" id="timerSecRow">
+      <div>
+        <div class="setting-label">Timer Duration</div>
+        <div class="setting-desc">Set default countdown duration per card.</div>
+      </div>
+      <select class="voice-select" id="timerSecSelect" style="width:110px; margin:0;">
+        <option value="15">15 sec</option>
+        <option value="30" selected>30 sec</option>
+        <option value="60">60 sec</option>
+      </select>
+    </div>
+    <div class="setting-row">
+      <div>
+        <div class="setting-label">Backward Swipe / Navigation</div>
+        <div class="setting-desc">Revisit earlier answered cards.</div>
+      </div>
+      <button class="toggle on" id="toggleBack" role="switch" aria-checked="true"></button>
+    </div>
+  </div>
+
+  <div class="settings-group">
+    <div class="settings-group-title">Voice &amp; Audio Speech</div>
+    <div class="setting-row">
+      <div>
+        <div class="setting-label">Audio Chimes &amp; SFX</div>
+        <div class="setting-desc">Play sound effects on quiz answers.</div>
+      </div>
+      <button class="toggle on" id="toggleSfx" role="switch" aria-checked="true"></button>
+    </div>
+    <div class="setting-row" style="border-bottom:none;">
+      <div>
+        <div class="setting-label">Automatic Card Reading</div>
+        <div class="setting-desc">Automatically read card prompt when shown.</div>
+      </div>
+      <button class="toggle" id="toggleSound" role="switch" aria-checked="false"></button>
+    </div>
+    <select class="voice-select" id="voiceSelect" aria-label="Speech Voice Selection"></select>
+  </div>
+
+  <div class="settings-group">
+    <div class="settings-group-title">Print Worksheet</div>
+    <div class="setting-row" style="border-bottom:none;">
+      <div>
+        <div class="setting-label">Generate Document</div>
+        <div class="setting-desc">Print practice sheet with exact HTML headers.</div>
+      </div>
+      <button class="sa-btn" id="openPrintBtnModal" style="width:auto; padding:6px 14px; margin:0;">Print</button>
+    </div>
+  </div>
+
+  <button class="reset-btn" id="resetBtn">Reset All Progress</button>
+</div>
+
+<!-- Reset Modal -->
+<div class="modal-backdrop" id="confirmModal">
+  <div class="modal-card">
+    <div class="modal-title">Reset Progress</div>
+    <div class="modal-desc">Are you sure you want to reset all your points, streaks, and saved answers?</div>
+    <div class="modal-btn-group">
+      <button class="modal-btn danger" id="btnConfirmReset">Yes, Reset Progress</button>
+      <button class="modal-btn secondary" id="btnCancelReset">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Print Modal -->
+<div class="modal-backdrop" id="printModal">
+  <div class="modal-card">
+    <div class="modal-title">Print Worksheet</div>
+    <div class="modal-desc">Choose your print layout format:</div>
+    <div class="modal-btn-group">
+      <button class="modal-btn primary" id="btnPrintWithAns">Print With Numbered Answer Key</button>
+      <button class="modal-btn secondary" id="btnPrintBlank">Print Blank Practice Sheet</button>
+      <button class="modal-btn cancel" id="btnPrintCancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Deck Complete View -->
+<div class="complete-screen" id="completeScreen">
+  <div class="complete-inner">
+    <div class="complete-emoji" id="completeEmoji">🏆</div>
+    <h2 class="complete-title" id="completeTitle">Module Complete!</h2>
+    <p class="complete-sub" id="completeSub">Fantastic performance on Food and Health.</p>
+    <div class="complete-grid">
+      <div class="complete-stat"><div class="cs-val" id="csScore">0/15</div><div class="cs-label">Correct</div></div>
+      <div class="complete-stat"><div class="cs-val" id="csAccuracy">0%</div><div class="cs-label">Accuracy</div></div>
+      <div class="complete-stat"><div class="cs-val" id="csPoints">0</div><div class="cs-label">Points</div></div>
+      <div class="complete-stat"><div class="cs-val" id="csStreak">0</div><div class="cs-label">Best Streak</div></div>
+    </div>
+    <div class="complete-actions">
+      <button class="replay-btn" id="replayBtn">Play Next Module</button>
+    </div>
+  </div>
+</div>
+
+<!-- FULL SCREEN HANDWRITING PAD -->
+<div class="hw-overlay" id="hwOverlay">
+  <div class="hw-panel">
+    <div class="hw-head">
+      <div class="hw-title">
+        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.2" fill="none"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+        Writing Pad
+      </div>
+      <button class="hw-icon-btn" id="hwClose" aria-label="Close full screen writing pad">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    
+    <div class="hw-canvas-wrap" id="hwCanvasWrap">
+      <div class="hw-canvas-container">
+        <canvas id="hwCanvas"></canvas>
+      </div>
+    </div>
+
+    <div class="hw-tools">
+      <div class="hw-colors">
+        <button class="hw-color active" data-color="#1c1c1e" style="background:#1c1c1e" aria-label="Black ink"></button>
+        <button class="hw-color" data-color="#34c759" style="background:#34c759" aria-label="Green ink"></button>
+        <button class="hw-color" data-color="#5856d6" style="background:#5856d6" aria-label="Indigo ink"></button>
+        <button class="hw-color" data-color="#ff3b30" style="background:#ff3b30" aria-label="Red ink"></button>
+      </div>
+      <div class="hw-actions">
+        <button class="hw-icon-btn primary" id="hwSave" aria-label="Save handwriting">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        </button>
+        <button class="hw-icon-btn" id="hwUndo" aria-label="Undo stroke">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"></path><path d="M4 9h10a6 6 0 0 1 6 6v0a6 6 0 0 1-6 6H11"></path></svg>
+        </button>
+        <button class="hw-icon-btn" id="hwRedo" aria-label="Redo stroke">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"></path><path d="M20 9H10a6 6 0 0 0-6 6v0a6 6 0 0 0 6 6h1"></path></svg>
+        </button>
+        <button class="hw-icon-btn" id="hwClear" aria-label="Clear canvas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="printSheet" class="print-sheet"></div>
+
+<script>
+
+(function(){
+  "use strict";
+
+  function setVh(){ document.documentElement.style.setProperty('--vh', (window.innerHeight*0.01)+'px'); }
+  setVh(); window.addEventListener('resize', setVh);
+
+  var MATCH_NUTRIENTS = [
+    "Primary source of energy (Rice, Chapati, Potato)",
+    "Provide double energy and keep body warm (Ghee, Butter)",
+    "Help in growth and body repair (Milk, Eggs, Pulses)",
+    "Protect body against diseases (Fruits, Green Veggies)",
+    "Essential for healthy digestion & removing undigested food"
+  ];
+
+  var MATCH_DEFICIENCY = [
+    "Night Blindness (Poor vision in dim light)",
+    "Beriberi (Loss of appetite, nervous disorder)",
+    "Scurvy (Bleeding gums, loosening of teeth)",
+    "Rickets (Soft deformed bones, bow legs)",
+    "Goitre (Enlarged thyroid gland in neck)"
+  ];
+
+  var RAW = [];
+
+  /* --- MODULE 1: Nutrients & Diet --- */
+
+  // Warm-Up Categorization (MCQs)
+  RAW.push({type:'mcq', section:'Warm-Up Categorization', qNo:1, q:'Potatoes and Chapati belong to which category of nutrients?', options:['Carbohydrate-rich food','Fat-rich food','Protein-rich food','Vitamin and mineral-rich food'], correct:0});
+  RAW.push({type:'mcq', section:'Warm-Up Categorization', qNo:2, q:'Butter and French fries belong to which category of food?', options:['Carbohydrate-rich food','Fat-rich food','Protein-rich food','Vitamin-rich food'], correct:1});
+  RAW.push({type:'mcq', section:'Warm-Up Categorization', qNo:3, q:'Eggs and Fish are primarily rich in which nutrient?', options:['Carbohydrates','Proteins','Fats','Minerals'], correct:1});
+  RAW.push({type:'mcq', section:'Warm-Up Categorization', qNo:4, q:'Fruits and Green Vegetables belong to which food category?', options:['Fat-rich food','Carbohydrate-rich food','Vitamin and mineral-rich food','Protein-rich food'], correct:2});
+
+  // Let's Recall & Fill in the Blanks
+  RAW.push({type:'fill', section:'Fill in the Blanks', qNo:1, q:'______ and fats are primary energy-giving nutrients.', answer:'carbohydrates'});
+  RAW.push({type:'fill', section:'Fill in the Blanks', qNo:2, q:'Fat-rich foods in the food pyramid are placed at the ______ position.', answer:'top'});
+  RAW.push({type:'fill', section:'Fill in the Blanks', qNo:3, q:'Milk, yoghurt, and pulses are rich in ______.', answer:'proteins'});
+  RAW.push({type:'fill', section:'Fill in the Blanks', qNo:4, q:'In a balanced diet, rice, chapati, and bread are eaten in ______ quantity.', answer:'greater'});
+  RAW.push({type:'fill', section:'Fill in the Blanks', qNo:5, q:'______ helps to remove undigested food easily from our body.', answer:'roughage'});
+
+  // Section C: Name the Following
+  RAW.push({type:'fill', section:'Name the Following', qNo:1, q:'The nutrient which keeps our body warm:', answer:'fats'});
+
+  // Section F / Match Part 1: Food Components
+  RAW.push({type:'match1', section:'Match Nutrients & Functions', qNo:1, q:'Carbohydrates', term:'Carbohydrates', correct:0});
+  RAW.push({type:'match1', section:'Match Nutrients & Functions', qNo:2, q:'Fats', term:'Fats', correct:1});
+  RAW.push({type:'match1', section:'Match Nutrients & Functions', qNo:3, q:'Proteins', term:'Proteins', correct:2});
+  RAW.push({type:'match1', section:'Match Nutrients & Functions', qNo:4, q:'Vitamins & Minerals', term:'Vitamins & Minerals', correct:3});
+  RAW.push({type:'match1', section:'Match Nutrients & Functions', qNo:5, q:'Roughage', term:'Roughage', correct:4});
+
+  // Descriptive Short Answer Questions (Module 1)
+  RAW.push({type:'sa', section:'Answer the Following', qNo:1, q:'What is a balanced diet? Name the major components of a balanced diet.', bulletOptions:[
+    {text:'1. Balanced Diet: A diet containing all nutrients in correct amounts for growth and health', isCorrect:true},
+    {text:'2. Major Components: Carbohydrates, Fats, Proteins, Vitamins, and Minerals', isCorrect:true},
+    {text:'3. Essential Additions: Water and Roughage for healthy digestion', isCorrect:true},
+    {text:'4. Balanced Diet: Eating only pizzas and soft drinks daily', isCorrect:false}
+  ]});
+
+
+  /* --- MODULE 2: Junk Food, Sprouting & Deficiency Diseases --- */
+
+  // Tick the Correct Answer (MCQs from PDF)
+  RAW.push({type:'mcq', section:'Tick the Correct Answer', qNo:1, q:'Which of the following is a healthy food item?', options:['Pasta','Boiled rice','Chowmin','Burger'], correct:1});
+  RAW.push({type:'mcq', section:'Tick the Correct Answer', qNo:2, q:'Junk food is high in calories but low in:', options:['Sugar','Salt','Nutritional value','Fat'], correct:2});
+  RAW.push({type:'mcq', section:'Tick the Correct Answer', qNo:3, q:'(P) causes bleeding gums and tooth loss, whereas (Q) leads to soft, weakened bones and bow-shaped legs.', options:['P- beriberi, Q- anaemia','P- rickets, Q- scurvy','P- scurvy, Q- rickets','P- anaemia, Q- beriberi'], correct:2});
+  RAW.push({type:'mcq', section:'Tick the Correct Answer', qNo:4, q:'Excessive intake of fatty food can cause:', options:['AIDS','Malaria','Obesity','Goitre'], correct:2});
+  RAW.push({type:'mcq', section:'Tick the Correct Answer', qNo:5, q:'Which nutrient is also known as the body-building food?', options:['Fats','Vitamins','Carbohydrates','Proteins'], correct:3});
+  RAW.push({type:'mcq', section:'Tick the Correct Answer', qNo:6, q:'The disease scurvy is caused due to the lack of:', options:['Vitamin A','Vitamin B','Vitamin C','Vitamin D'], correct:2});
+
+  // Fill in the Blanks (PDF Section B)
+  RAW.push({type:'fill', section:'Fill in the Blanks', qNo:1, q:'Curd is obtained by the ______ of milk.', answer:'fermentation'});
+  RAW.push({type:'fill', section:'Fill in the Blanks', qNo:2, q:'______ occurs due to the deficiency of Vitamin C.', answer:'scurvy'});
+  RAW.push({type:'fill', section:'Fill in the Blanks', qNo:3, q:'Goitre is caused due to the deficiency of ______ in diet.', answer:'iodine'});
+
+  // True or False (PDF Section E)
+  RAW.push({type:'tf', section:'True or False', qNo:1, q:'Junk food is good for adults but not for children.', answer:false});
+  RAW.push({type:'tf', section:'True or False', qNo:2, q:'Vitamin B deficiency causes rickets in adults.', answer:false});
+  RAW.push({type:'tf', section:'True or False', qNo:3, q:'Children do not need a balanced diet.', answer:false});
+  RAW.push({type:'tf', section:'True or False', qNo:4, q:'Sprouting and fermentation increase the nutritional value of food.', answer:true});
+
+  // Section F: Rewrite Incorrect Statements Correctly
+  RAW.push({type:'sa', section:'Rewrite Correctly', qNo:1, q:'Rewrite correctly: Sprouts are a rich source of fat.', bulletOptions:[
+    {text:'1. Sprouts (germinated seeds) are a rich source of proteins.', isCorrect:true},
+    {text:'2. Sprouts are a rich source of saturated fat and oil.', isCorrect:false}
+  ]});
+  RAW.push({type:'sa', section:'Rewrite Correctly', qNo:2, q:'Rewrite correctly: Night blindness occurs due to a deficiency of vitamin B1.', bulletOptions:[
+    {text:'1. Night blindness occurs due to a deficiency of Vitamin A.', isCorrect:true},
+    {text:'2. Night blindness occurs due to a deficiency of Calcium.', isCorrect:false}
+  ]});
+
+  // Match Part 2: Deficiency Diseases & Vitamins
+  RAW.push({type:'match2', section:'Match Diseases & Symptoms', qNo:1, q:'Vitamin A Deficiency', term:'Vitamin A Deficiency', correct:0});
+  RAW.push({type:'match2', section:'Match Diseases & Symptoms', qNo:2, q:'Vitamin B1 Deficiency', term:'Vitamin B1 Deficiency', correct:1});
+  RAW.push({type:'match2', section:'Match Diseases & Symptoms', qNo:3, q:'Vitamin C Deficiency', term:'Vitamin C Deficiency', correct:2});
+  RAW.push({type:'match2', section:'Match Diseases & Symptoms', qNo:4, q:'Vitamin D Deficiency', term:'Vitamin D Deficiency', correct:3});
+  RAW.push({type:'match2', section:'Match Diseases & Symptoms', qNo:5, q:'Iodine Deficiency', term:'Iodine Deficiency', correct:4});
+
+
+  /* --- MODULE 3: Lifestyle Diseases, Food Adulteration & Analytical Thinking --- */
+
+  // Lifestyle Diseases & Adulteration MCQs
+  RAW.push({type:'mcq', section:'Tick the Correct Answer', qNo:1, q:'Which of the following is NOT a lifestyle disease?', options:['Scurvy','Obesity','Diabetes','High Blood Pressure'], correct:0});
+  RAW.push({type:'mcq', section:'Tick the Correct Answer', qNo:2, q:'The process of hampering the quality of food by adding low-quality impurities is termed as:', options:['Spoiling','Wilting','Adulteration','Wastage'], correct:2});
+  RAW.push({type:'mcq', section:'Tick the Correct Answer', qNo:3, q:'A teacher asked for common food adulterants. Rohan said powdered brick & sugar syrup; Parul said detergent & sawdust; Monica said vinegar & salt; Abhay said baking soda & water. Who was correct?', options:['Rohan and Parul','Monica and Abhay','Parul and Monica','Rohan and Monica'], correct:0});
+
+  // Name the Following & Fill in the Blanks
+  RAW.push({type:'fill', section:'Name the Following', qNo:1, q:'Abnormal gain of body weight due to excess fat accumulation:', answer:'obesity'});
+  RAW.push({type:'fill', section:'Name the Following', qNo:2, q:'A disease in children caused by severe protein deficiency:', answer:'kwashiorkor'});
+  RAW.push({type:'fill', section:'Name the Following', qNo:3, q:'The disease caused due to reduced number of red blood cells (lack of iron):', answer:'anaemia'});
+  RAW.push({type:'fill', section:'Fill in the Blanks', qNo:4, q:'Increased thirst and frequent urination are common symptoms of ______.', answer:'diabetes'});
+
+  // Assertion-Reason Questions
+  var arOptions = ["Both A and R are correct, and R explains A","Both A and R are correct, but R does not explain A","A is correct, R is incorrect","A is incorrect, R is correct"];
+  RAW.push({type:'mcq', section:'Assertion-Reason', qNo:1, q:'Assertion (A): Fats are found in ghee, oil and cheese.\nReason (R): They are body building nutrients.', options:arOptions, correct:2});
+  RAW.push({type:'mcq', section:'Assertion-Reason', qNo:2, q:'Assertion (A): Junk foods contain high levels of sugar, fat and salt.\nReason (R): They are not considered as a part of a balanced diet.', options:arOptions, correct:0});
+
+  // PDF Section G: Healthy Alternatives for Junk Food
+  RAW.push({type:'sa', section:'Healthy Food Alternatives', qNo:1, q:'Suggest healthy alternatives for: Burger, Cold drinks, Ice cream, and Noodles.', bulletOptions:[
+    {text:'1. Burger Alternative: Green salad or home-cooked vegetable sandwich', isCorrect:true},
+    {text:'2. Cold Drinks Alternative: Milk, fresh fruit juice, or coconut water', isCorrect:true},
+    {text:'3. Ice Cream Alternative: Yoghurt or fruit smoothie', isCorrect:true},
+    {text:'4. Noodles Alternative: Boiled rice, vegetable oats, or wheat vermicelli', isCorrect:true},
+    {text:'5. Cold Drinks Alternative: Sugar-filled soda drinks', isCorrect:false}
+  ]});
+
+  // PDF Section H: Apply & Answer (Case Symptoms Table)
+  RAW.push({type:'sa', section:'Apply & Answer Cases', qNo:1, q:'Sona looks tired, pale, and has breathing difficulty. Identify the disease, missing nutrient, and prevention.', bulletOptions:[
+    {text:'1. Disease Name: Anaemia', isCorrect:true},
+    {text:'2. Deficient Nutrient: Iron', isCorrect:true},
+    {text:'3. Foods to Prevent: Spinach, figs, jaggery, dates', isCorrect:true},
+    {text:'4. Deficient Nutrient: Vitamin C', isCorrect:false}
+  ]});
+  RAW.push({type:'sa', section:'Apply & Answer Cases', qNo:2, q:'Rajiv has bow-shaped legs and severe pain in his bones. Identify the disease, missing nutrient, and prevention.', bulletOptions:[
+    {text:'1. Disease Name: Rickets', isCorrect:true},
+    {text:'2. Deficient Nutrient: Vitamin D (and Calcium)', isCorrect:true},
+    {text:'3. Foods / Preventive Measures: Milk, egg yolk, cod liver oil, exposure to sunlight', isCorrect:true},
+    {text:'4. Disease Name: Goitre', isCorrect:false}
+  ]});
+
+  // Extra Analytical Questions (To analyze student understanding - Teacher requirement)
+  RAW.push({type:'sa', section:'Analytical Thinking (Extra)', qNo:1, q:'[Analytical Extra] Why do growing 5th-grade children require a higher proportion of proteins in their diet compared to adults, while athletes need more carbohydrates?', bulletOptions:[
+    {text:'1. Growing Children: Require proteins for rapid growth, cell building, and tissue repair', isCorrect:true},
+    {text:'2. Athletes: Require extra carbohydrates as primary energy fuel for intense physical activity', isCorrect:true},
+    {text:'3. Adults: Require high amounts of fat to store energy in bones', isCorrect:false}
+  ]});
+  RAW.push({type:'sa', section:'Analytical Thinking (Extra)', qNo:2, q:'[Analytical Extra] A family buys milk that turns out to contain detergent as an adulterant. What are the health dangers of adulterated food, and how can we check food safety?', bulletOptions:[
+    {text:'1. Dangers: Adulterants cause stomach disorders, allergies, and toxic health risks', isCorrect:true},
+    {text:'2. Common Adulterants: Detergent in milk, powdered brick in chilli, sugar syrup in honey', isCorrect:true},
+    {text:'3. Action: Buy certified foods and avoid buying open, unverified products', isCorrect:true},
+    {text:'4. Benefit: Adulterants increase the protein level in milk', isCorrect:false}
+  ]});
+  RAW.push({type:'sa', section:'Analytical Thinking (Extra)', qNo:3, q:'[Analytical Extra] Compare sprouted moong beans and fermented idli/curd. Why are they considered superior to processed junk food?', bulletOptions:[
+    {text:'1. Sprouts: Germination boosts protein digestibility and vitamin content', isCorrect:true},
+    {text:'2. Fermentation: Creates light, easily digestible food and beneficial gut bacteria (in curd)', isCorrect:true},
+    {text:'3. Processed Junk Food: High in artificial flavor, sugar, and fat with low nutrition', isCorrect:true},
+    {text:'4. Sprouts and Fermented Foods: Cause high blood pressure and tooth decay', isCorrect:false}
+  ]});
+
+  /* THREE MODULE SECTIONS */
+  var ALL_DECK = RAW;
+  var MODULES = [
+    { title: "Module 1: Nutrients & Diet", start: 0, end: 15 },
+    { title: "Module 2: Junk Food & Deficiency Diseases", start: 15, end: 31 },
+    { title: "Module 3: Lifestyle & Food Adulteration", start: 31, end: ALL_DECK.length }
+  ];
+
+  var currentModuleIdx = 0;
+  var DECK = ALL_DECK.slice(MODULES[currentModuleIdx].start, MODULES[currentModuleIdx].end);
+  var TOTAL = DECK.length;
+  var GRADED_TOTAL = DECK.filter(function(d){ return d.type!=='sa'; }).length;
+  var ACCENTS = { mcq:'var(--apple-teal)', fill:'var(--apple-teal)', tf:'var(--apple-red-deep)', match1:'var(--apple-indigo)', match2:'var(--apple-indigo)', sa:'var(--apple-teal)' };
+
+  var STORAGE_KEY = 'food_health_streak_state_v1';
+  var state = {
+    moduleIdx: 0,
+    idx: 0,
+    resolved: new Array(ALL_DECK.length).fill(false),
+    answers: new Array(ALL_DECK.length).fill(null),
+    correctFlags: new Array(ALL_DECK.length).fill(null),
+    selectedBullets: new Array(ALL_DECK.length).fill([]),
+    saModes: new Array(ALL_DECK.length).fill('type'),
+    points: 0,
+    powerPoints: 0,
+    streak: 0,
+    bestStreak: 0,
+    correctCount: 0,
+    settings: { allowBack:true, sound:false, sfx:true, theme:'light', voiceURI:'', timerEnabled:true, timerSec:30 }
+  };
+
+  function loadState(){
+    try{
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if(!raw) return;
+      var s = JSON.parse(raw);
+      if(s && typeof s.idx === 'number' && s.resolved.length === ALL_DECK.length) state = s;
+    }catch(e){}
+  }
+  function saveState(){
+    try{ window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+  }
+  loadState();
+
+  currentModuleIdx = state.moduleIdx || 0;
+  DECK = ALL_DECK.slice(MODULES[currentModuleIdx].start, MODULES[currentModuleIdx].end);
+  TOTAL = DECK.length;
+  GRADED_TOTAL = DECK.filter(function(d){ return d.type!=='sa'; }).length;
+
+  var SUN_SVG = '<circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"></path>';
+  var MOON_SVG = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+
+  var EYE_OPEN_SVG = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
+  var EYE_OFF_SVG = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>';
+
+  var showRevisionAnswers = true;
+  var timerInterval = null;
+  var timerSecondsLeft = 0;
+  var lastSpokenIdx = -1;
+  var activeRecognition = null;
+
+  document.getElementById('topPrintBtn').onclick = document.getElementById('reviewPrintBtn').onclick = function(){
+    document.getElementById('printModal').classList.add('show');
+  };
+
+  function applyTheme(){
+    var th = state.settings.theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', th);
+    var iconSvg = th === 'dark' ? MOON_SVG : SUN_SVG;
+    document.getElementById('topThemeBtn').querySelector('svg').innerHTML = iconSvg;
+    document.getElementById('reviewThemeBtn').querySelector('svg').innerHTML = iconSvg;
+    document.getElementById('themeOptLight').classList.toggle('active', th==='light');
+    document.getElementById('themeOptDark').classList.toggle('active', th==='dark');
+  }
+  function setTheme(th){ state.settings.theme = th; applyTheme(); saveState(); }
+  document.getElementById('topThemeBtn').onclick = function(){ setTheme(state.settings.theme === 'dark' ? 'light' : 'dark'); };
+  document.getElementById('reviewThemeBtn').onclick = function(){ setTheme(state.settings.theme === 'dark' ? 'light' : 'dark'); };
+  document.getElementById('themeOptLight').onclick = function(){ setTheme('light'); };
+  document.getElementById('themeOptDark').onclick = function(){ setTheme('dark'); };
+  applyTheme();
+
+  var voicesList = [];
+  var isAudioPlaying = false;
+
+  function getActiveVoice(){
+    if(!('speechSynthesis' in window)) return null;
+    var voices = window.speechSynthesis.getVoices() || [];
+    
+    if(state.settings.voiceURI){
+      var match = voices.find(function(v){ return v.voiceURI === state.settings.voiceURI; });
+      if(match) return match;
+    }
+
+    var googleUS = voices.find(function(v){
+      return (v.name.includes('Google') || v.name.includes('US English')) && (v.lang === 'en-US' || v.lang === 'en_US');
+    });
+    if(googleUS) return googleUS;
+
+    var googleEn = voices.find(function(v){
+      return v.name.includes('Google') && v.lang.startsWith('en');
+    });
+    if(googleEn) return googleEn;
+
+    var standardUS = voices.find(function(v){
+      return v.lang === 'en-US' || v.lang === 'en_US' || v.lang.startsWith('en');
+    });
+    if(standardUS) return standardUS;
+
+    return voices[0] || null;
+  }
+
+  function populateVoices(){
+    if(!('speechSynthesis' in window)) return;
+    voicesList = window.speechSynthesis.getVoices() || [];
+    var sel = document.getElementById('voiceSelect');
+    sel.innerHTML = '<option value="">Google US English (Default)</option>';
+    
+    var activeV = getActiveVoice();
+
+    voicesList.forEach(function(v){
+      var opt = document.createElement('option');
+      opt.value = v.voiceURI;
+      opt.textContent = v.name + ' (' + v.lang + ')';
+      if(activeV && v.voiceURI === activeV.voiceURI && !state.settings.voiceURI){
+        opt.selected = true;
+      }
+      sel.appendChild(opt);
+    });
+
+    if(state.settings.voiceURI) sel.value = state.settings.voiceURI;
+  }
+
+  if('speechSynthesis' in window){
+    populateVoices();
+    window.speechSynthesis.onvoiceschanged = populateVoices;
+  }
+
+  document.getElementById('voiceSelect').onchange = function(){
+    state.settings.voiceURI = this.value; saveState();
+  };
+
+  /* Mobile Speech Warmup & Permission Grant */
+  function enableMicPermissions(){
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if(!SR){
+      showToast('⚠️ Voice-to-text input not supported on this browser.');
+      return;
+    }
+    try {
+      var rec = new SR();
+      rec.lang = 'en-US';
+      rec.onstart = function(){
+        showToast('✅ Voice dictation active & ready!');
+        rec.stop();
+      };
+      rec.onerror = function(){
+        showToast('🎙️ Mic active. Ready for dictation!');
+      };
+      rec.start();
+      var btn = document.getElementById('topVoiceActivateBtn');
+      if(btn) btn.classList.add('mic-active');
+    } catch(e) {
+      showToast('🎙️ Voice dictation ready!');
+    }
+  }
+
+  document.getElementById('topVoiceActivateBtn').onclick = enableMicPermissions;
+  document.getElementById('sheetVoiceActivateBtn').onclick = function(){
+    enableMicPermissions();
+    closeSettings();
+  };
+
+  function cleanSpeechText(text){
+    if(!text) return '';
+    return text.replace(/[\u0080-\uFFFF]/g, '')
+               .replace(/^\s*\d+\.\s*/gm, '')
+               .replace(/[*_#~]/g, '')
+               .trim();
+  }
+
+  function togglePlayPauseText(text, buttonEl){
+    if(!('speechSynthesis' in window)) return;
+    var cleanedText = cleanSpeechText(text);
+    if(isAudioPlaying){
+      window.speechSynthesis.cancel();
+      isAudioPlaying = false;
+      if(buttonEl) {
+        buttonEl.classList.remove('playing');
+        buttonEl.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>';
+      }
+    } else {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(cleanedText);
+      var activeV = getActiveVoice();
+      if(activeV) u.voice = activeV;
+      u.onend = u.onerror = function(){
+        isAudioPlaying = false;
+        if(buttonEl) {
+          buttonEl.classList.remove('playing');
+          buttonEl.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>';
+        }
+      };
+      isAudioPlaying = true;
+      if(buttonEl) {
+        buttonEl.classList.add('playing');
+        buttonEl.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>';
+      }
+      window.speechSynthesis.speak(u);
+    }
+  }
+
+  function speakAuto(text){
+    if(!state.settings.sound || !('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    var cleanedText = cleanSpeechText(text);
+    var u = new SpeechSynthesisUtterance(cleanedText);
+    var activeV = getActiveVoice();
+    if(activeV) u.voice = activeV;
+    window.speechSynthesis.speak(u);
+  }
+
+  function playTone(freq, duration, type){
+    if(!state.settings.sfx) return;
+    try{
+      var ctx = new (window.AudioContext || window.webkitAudioContext)();
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.08, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + duration);
+    }catch(e){}
+  }
+
+  /* RESOLVED VOICE RECOGNITION HANDLER */
+  function startVoiceRecognition(callback, onEndCallback){
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if(!SR){
+      showToast('⚠️ Voice input not supported on this browser. Try typing.');
+      if(onEndCallback) onEndCallback();
+      return;
+    }
+
+    if(activeRecognition){
+      try { activeRecognition.stop(); } catch(e){}
+      activeRecognition = null;
+    }
+    
+    try {
+      var rec = new SR();
+      activeRecognition = rec;
+      rec.lang = 'en-US';
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+
+      rec.onstart = function(){
+        showToast('🎙️ Listening... speak now!');
+      };
+
+      rec.onresult = function(e){
+        if(e.results && e.results[0] && e.results[0][0]){
+          var text = e.results[0][0].transcript;
+          callback(text);
+        }
+      };
+
+      rec.onerror = function(e){
+        if(e.error === 'not-allowed'){
+          showToast('🎙️ Mic permission denied. Allow mic in browser settings.');
+        } else if(e.error === 'no-speech'){
+          showToast('🎙️ No speech heard. Tap mic and try again.');
+        } else {
+          showToast('🎙️ Listening reset. Tap mic to retry.');
+        }
+        if(onEndCallback) onEndCallback();
+      };
+
+      rec.onend = function(){
+        activeRecognition = null;
+        if(onEndCallback) onEndCallback();
+      };
+
+      rec.start();
+    } catch(err) {
+      showToast('🎙️ Tap mic permission allowed in mobile settings.');
+      if(onEndCallback) onEndCallback();
+    }
+  }
+
+  function triggerInputMicVoice(inputEl, micBtnEl){
+    micBtnEl.classList.add('recording');
+    startVoiceRecognition(function(transcript){
+      inputEl.value = transcript;
+      micBtnEl.classList.remove('recording');
+      showToast('Recorded: "' + transcript + '"');
+    }, function(){
+      micBtnEl.classList.remove('recording');
+    });
+  }
+
+  /* Default Timer Countdown */
+  function startCardTimer(){
+    clearInterval(timerInterval);
+    var timerStatEl = document.getElementById('timerStat');
+    var timerValEl = document.getElementById('timerVal');
+    
+    var globalIdx = MODULES[currentModuleIdx].start + state.idx;
+    if(!state.settings.timerEnabled || state.resolved[globalIdx]){
+      timerStatEl.style.display = 'none';
+      return;
+    }
+
+    timerStatEl.style.display = 'flex';
+    timerStatEl.classList.remove('warning');
+    timerSecondsLeft = parseInt(state.settings.timerSec, 10) || 30;
+    timerValEl.textContent = timerSecondsLeft + 's';
+
+    timerInterval = setInterval(function(){
+      timerSecondsLeft--;
+      timerValEl.textContent = timerSecondsLeft + 's';
+      if(timerSecondsLeft <= 5){ timerStatEl.classList.add('warning'); }
+      if(timerSecondsLeft <= 0){
+        clearInterval(timerInterval);
+        showToast('⏳ Time is up!');
+        registerGraded(state.idx, false, 'Time Expired');
+        render();
+      }
+    }, 1000);
+  }
+
+  var toastTimer = null;
+  function showToast(msg){
+    var toastEl = document.getElementById('toast');
+    toastEl.textContent = msg; toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  function floatText(text, anchorEl){
+    var rect = anchorEl.getBoundingClientRect();
+    var span = document.createElement('span');
+    span.className = 'float-pt'; span.textContent = text;
+    span.style.color = 'var(--apple-teal)';
+    span.style.left = (rect.left + rect.width/2 - 12) + 'px';
+    span.style.top = (rect.top - 4) + 'px';
+    document.getElementById('floatLayer').appendChild(span);
+    setTimeout(function(){ span.remove(); }, 900);
+  }
+
+  function updateModuleTabScores(){
+    MODULES.forEach(function(mod, mIdx){
+      var attemptedCount = 0;
+      for(var i = mod.start; i < mod.end; i++){
+        if(state.resolved[i]) attemptedCount++;
+      }
+      var totalInMod = mod.end - mod.start;
+      var el = document.getElementById('secScore' + mIdx);
+      if(el) el.textContent = attemptedCount + '/' + totalInMod;
+    });
+  }
+
+  function updateStatsUI(){
+    var modStart = MODULES[currentModuleIdx].start;
+    var modEnd = MODULES[currentModuleIdx].end;
+    var resolvedInMod = 0;
+    for(var i = modStart; i < modEnd; i++){
+      if(state.resolved[i]) resolvedInMod++;
+    }
+
+    document.getElementById('streakVal').textContent = state.streak;
+    document.getElementById('pointsVal').textContent = state.points;
+    document.getElementById('powerVal').textContent = state.powerPoints;
+    document.getElementById('progressFill').style.width = Math.round((resolvedInMod/TOTAL)*100) + '%';
+    document.getElementById('qCounter').textContent = 'Q' + (state.idx+1) + ' / ' + TOTAL;
+    document.getElementById('moduleTitle').textContent = MODULES[currentModuleIdx].title;
+    document.getElementById('prevBtn').classList.toggle('locked', state.idx === 0 || !state.settings.allowBack);
+    
+    var globalIdx = modStart + state.idx;
+    document.getElementById('nextBtn').classList.toggle('ready', !!state.resolved[globalIdx]);
+    document.getElementById('streakStat').classList.toggle('hot', state.streak >= 3);
+    document.getElementById('powerStat').classList.toggle('usable', state.powerPoints > 0 && canUsePower());
+
+    updateModuleTabScores();
+  }
+
+  function canUsePower(){
+    var item = DECK[state.idx];
+    var globalIdx = MODULES[currentModuleIdx].start + state.idx;
+    return item && !state.resolved[globalIdx] && (item.type === 'mcq' || item.type.startsWith('match'));
+  }
+
+  function usePower(){
+    if(state.powerPoints <= 0 || !canUsePower()) return;
+    var item = DECK[state.idx];
+    var optEls = document.querySelectorAll('.card.active .opt');
+    var candidates = [];
+    optEls.forEach(function(el, i){
+      if(i !== item.correct && !el.classList.contains('power-removed')) candidates.push(el);
+    });
+    if(!candidates.length) return;
+    var pick = candidates[Math.floor(Math.random() * candidates.length)];
+    pick.classList.add('power-removed');
+    pick.disabled = true;
+    state.powerPoints--;
+    saveState(); updateStatsUI();
+    showToast('⚡ Power-up used — wrong option removed.');
+  }
+  document.getElementById('powerStat').onclick = usePower;
+
+  function registerGraded(localIdx, correct, userAnswer){
+    clearInterval(timerInterval);
+    if('speechSynthesis' in window) window.speechSynthesis.cancel();
+    var globalIdx = MODULES[currentModuleIdx].start + localIdx;
+    state.resolved[globalIdx] = true;
+    state.answers[globalIdx] = userAnswer;
+    state.correctFlags[globalIdx] = correct;
+    if(correct){
+      state.streak++;
+      if(state.streak > state.bestStreak) state.bestStreak = state.streak;
+      state.points += 10; state.correctCount++;
+      floatText('+10', document.getElementById('pointsVal'));
+      playTone(587.33, 0.15, 'sine');
+      if(state.streak % 3 === 0){
+        state.powerPoints++;
+        showToast('⚡ ' + state.streak + ' in a row! Power-up earned.');
+      } else if(state.streak === 5 || state.streak === 10 || state.streak === 15){
+        showToast('🔥 ' + state.streak + '-streak! Amazing work!');
+      }
+    } else {
+      if(state.streak >= 3) showToast('Streak broken — ' + state.streak + ' in a row ended.');
+      state.streak = 0;
+      playTone(220, 0.25, 'sawtooth');
+    }
+    updateStatsUI(); saveState();
+  }
+
+  function autoAdvance(dir){
+    var activeCard = document.querySelector('.card.active');
+    if(!activeCard) return;
+    var globalIdx = MODULES[currentModuleIdx].start + state.idx;
+    var wasCorrect = state.correctFlags[globalIdx];
+    var delay = wasCorrect === false ? 1700 : 750;
+    setTimeout(function(){
+      if(state.idx < TOTAL - 1){
+        flyOut(activeCard, dir || -1, function(){
+          state.idx++;
+          saveState();
+          render();
+        });
+      } else {
+        showComplete();
+      }
+    }, delay);
+  }
+
+  function flyOut(cardEl, dir, cb){
+    cardEl.style.transition = 'transform .35s cubic-bezier(.16,1,.3,1), opacity .3s';
+    if(dir === 'up') cardEl.style.transform = 'translateY(-520px)';
+    else if(dir === 'down') cardEl.style.transform = 'translateY(520px)';
+    else cardEl.style.transform = 'translateX('+(dir*520)+'px) rotate('+(dir*14)+'deg)';
+    cardEl.style.opacity = '0';
+    setTimeout(cb, 300);
+  }
+
+  /* DEDUPLICATED ANSWER RENDERER FIXED */
+  function buildCard(localIdx){
+    var item = DECK[localIdx];
+    var globalIdx = MODULES[currentModuleIdx].start + localIdx;
+    var wrap = document.createElement('div'); wrap.className = 'card active';
+    var resolved = state.resolved[globalIdx];
+
+    var headerRow = document.createElement('div'); headerRow.className = 'card-header-row';
+    var tag = document.createElement('div'); tag.className = 'card-tag';
+    tag.innerHTML = '<span class="tag-dot" style="background:' + ACCENTS[item.type] + '"></span><span>' + item.section + ' · Q' + (localIdx+1) + '</span>';
+
+    var playPauseBtn = document.createElement('button'); playPauseBtn.className = 'play-pause-btn';
+    playPauseBtn.setAttribute('aria-label', 'Listen');
+    playPauseBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>';
+    playPauseBtn.onclick = function(){ togglePlayPauseText(item.q, playPauseBtn); };
+
+    headerRow.appendChild(tag);
+    headerRow.appendChild(playPauseBtn);
+    wrap.appendChild(headerRow);
+
+    var qt = document.createElement('p'); qt.className='card-qtext'; qt.textContent = item.q; wrap.appendChild(qt);
+    var body = document.createElement('div'); body.className='card-body';
+
+    if(item.type==='mcq'){
+      item.options.forEach(function(optText, i){
+        var optWrap = document.createElement('div'); optWrap.className = 'opt-wrap';
+        var b = document.createElement('button'); b.className = 'opt';
+        b.innerHTML = '<span class="opt-letter">' + ['A','B','C','D'][i] + '</span><span>' + optText + '</span>';
+        optWrap.appendChild(b);
+
+        if(resolved){
+          b.classList.add('locked');
+          if(i === item.correct) {
+            b.classList.add('correct');
+          } else if(state.answers[globalIdx] === i) {
+            b.classList.add('wrong');
+          }
+        } else {
+          b.onclick = function(){
+            registerGraded(localIdx, i === item.correct, i);
+            render();
+            autoAdvance(-1);
+          };
+        }
+        body.appendChild(optWrap);
+      });
+    } else if(item.type==='tf'){
+      var grid = document.createElement('div'); grid.className='tf-grid';
+      [true,false].forEach(function(val){
+        var tfWrap = document.createElement('div'); tfWrap.className = 'tf-wrap';
+        var b = document.createElement('button'); b.className = 'tf-opt';
+        b.innerHTML = '<span class="tf-emoji">'+(val?'TRUE':'FALSE')+'</span>' + (val?'True':'False');
+        tfWrap.appendChild(b);
+
+        if(resolved){
+          b.classList.add('locked');
+          if(val === item.answer) {
+            b.classList.add('correct');
+          } else if(state.answers[globalIdx] === val) {
+            b.classList.add('wrong');
+          }
+        } else {
+          b.onclick = function(){
+            registerGraded(localIdx, val === item.answer, val);
+            render();
+            autoAdvance(-1);
+          };
+        }
+        grid.appendChild(tfWrap);
+      });
+      body.appendChild(grid);
+    } else if(item.type==='fill'){
+      var fillContainer = document.createElement('div'); fillContainer.className='fill-input-container';
+      var input = document.createElement('input'); input.type = 'text'; input.className='fill-input'; input.placeholder='Type or tap mic...';
+      
+      var micBtn = document.createElement('button'); micBtn.className='input-mic-btn';
+      micBtn.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line></svg>';
+      
+      var isCorrect = state.answers[globalIdx] && state.answers[globalIdx].toLowerCase() === item.answer;
+      if(resolved){
+        input.value = state.answers[globalIdx] || ''; input.disabled = true;
+        input.classList.add(isCorrect ? 'correct' : 'wrong');
+        micBtn.style.display = 'none';
+      } else {
+        micBtn.onclick = function(){ triggerInputMicVoice(input, micBtn); };
+      }
+      fillContainer.appendChild(input);
+      fillContainer.appendChild(micBtn);
+      body.appendChild(fillContainer);
+
+      if(resolved && !isCorrect){
+        var wrongBox = document.createElement('div'); wrongBox.className = 'sa-revealed-box show';
+        wrongBox.innerHTML = '<b>Correct Answer:</b> ' + item.answer;
+        body.appendChild(wrongBox);
+      }
+
+      if(!resolved){
+        var checkBtn = document.createElement('button'); checkBtn.className='fill-check-btn'; checkBtn.textContent='Check Answer';
+        checkBtn.onclick = function(){
+          var val = input.value.trim(); if(!val) return;
+          registerGraded(localIdx, val.toLowerCase() === item.answer, val);
+          render();
+          autoAdvance(-1);
+        };
+        body.appendChild(checkBtn);
+      }
+    } else if(item.type==='match1' || item.type==='match2'){
+      var opts = item.type==='match1' ? MATCH_NUTRIENTS : MATCH_DEFICIENCY;
+      opts.forEach(function(optText, i){
+        var optWrap = document.createElement('div'); optWrap.className = 'opt-wrap';
+        var b = document.createElement('button'); b.className = 'opt match-opt'; b.innerHTML = '<span>' + optText + '</span>';
+        optWrap.appendChild(b);
+
+        if(resolved){
+          b.classList.add('locked');
+          if(i === item.correct) {
+            b.classList.add('correct');
+          } else if(state.answers[globalIdx] === i) {
+            b.classList.add('wrong');
+          }
+        } else {
+          b.onclick = function(){
+            registerGraded(localIdx, i === item.correct, i);
+            render();
+            autoAdvance(-1);
+          };
+        }
+        body.appendChild(optWrap);
+      });
+    } else if(item.type==='sa'){
+      /* DEFAULT TYPE / VOICE INPUT MODE */
+      var saMode = state.saModes[globalIdx] || 'type';
+
+      var modeBar = document.createElement('div'); modeBar.className = 'sa-mode-selector';
+      var modeTypeBtn = document.createElement('button'); modeTypeBtn.className = 'sa-mode-btn' + (saMode==='type'?' active':'');
+      modeTypeBtn.innerHTML = '<span>⌨️ Type / Voice</span>';
+      var modeSelectBtn = document.createElement('button'); modeSelectBtn.className = 'sa-mode-btn' + (saMode==='select'?' active':'');
+      modeSelectBtn.innerHTML = '<span>☑️ Key Concepts</span>';
+
+      modeTypeBtn.onclick = function(){ state.saModes[globalIdx] = 'type'; saveState(); render(); };
+      modeSelectBtn.onclick = function(){ state.saModes[globalIdx] = 'select'; saveState(); render(); };
+
+      if(!resolved){
+        modeBar.appendChild(modeTypeBtn);
+        modeBar.appendChild(modeSelectBtn);
+        body.appendChild(modeBar);
+      }
+
+      if(saMode === 'type'){
+        var fillContainer = document.createElement('div'); fillContainer.className='fill-input-container';
+        var saTextarea = document.createElement('textarea'); saTextarea.className='sa-textarea'; saTextarea.placeholder='Type or tap microphone to dictate...';
+        
+        var voiceMicBtn = document.createElement('button'); voiceMicBtn.className='input-mic-btn'; voiceMicBtn.style.top = '8px';
+        voiceMicBtn.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line></svg>';
+
+        if(resolved){
+          saTextarea.value = state.answers[globalIdx] || ''; saTextarea.disabled = true;
+          voiceMicBtn.style.display = 'none';
+        } else {
+          voiceMicBtn.onclick = function(){ triggerInputMicVoice(saTextarea, voiceMicBtn); };
+        }
+        fillContainer.appendChild(saTextarea);
+        fillContainer.appendChild(voiceMicBtn);
+        body.appendChild(fillContainer);
+
+        /* SINGLE CLEAN REVEALED BOX WITH NUMBERED LISTS */
+        var revBox = document.createElement('div'); revBox.className = 'sa-revealed-box' + (resolved ? ' show' : '');
+        var revHtml = '<b>Correct Key Points:</b><ol>';
+        item.bulletOptions.filter(function(b){ return b.isCorrect; }).forEach(function(b){
+          revHtml += '<li>' + b.text.replace(/^\d+\.\s*/, '') + '</li>';
+        });
+        revHtml += '</ol>';
+        revBox.innerHTML = revHtml;
+
+        if(!resolved){
+          var submitTextBtn = document.createElement('button'); submitTextBtn.className='fill-check-btn'; submitTextBtn.textContent='Submit & Compare Answer';
+          submitTextBtn.onclick = function(){
+            var val = saTextarea.value.trim();
+            if(!val){ showToast('Write or dictate your answer first.'); return; }
+            if('speechSynthesis' in window) window.speechSynthesis.cancel();
+            state.resolved[globalIdx] = true; state.answers[globalIdx] = val; state.points += 10;
+            saveState(); render(); autoAdvance(-1);
+          };
+          body.appendChild(submitTextBtn);
+        }
+        body.appendChild(revBox);
+      } else {
+        var selectContainer = document.createElement('div'); selectContainer.className = 'sa-select-container';
+        var instruct = document.createElement('div'); instruct.className = 'sa-instruction';
+        instruct.textContent = 'Select ONLY the correct science facts:';
+        selectContainer.appendChild(instruct);
+
+        var selectedList = state.selectedBullets[globalIdx] || [];
+
+        item.bulletOptions.forEach(function(optObj, bulletIdx){
+          var chip = document.createElement('div'); chip.className = 'sa-chip';
+          if(selectedList.includes(bulletIdx)) chip.classList.add('selected');
+
+          if(resolved){
+            if(optObj.isCorrect) chip.classList.add('correct');
+            else if(selectedList.includes(bulletIdx)) chip.classList.add('wrong');
+          }
+
+          chip.innerHTML = '<span>' + optObj.text + '</span><span class="sa-chip-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span>';
+          
+          if(!resolved){
+            chip.onclick = function(){
+              var curr = state.selectedBullets[globalIdx] ? [...state.selectedBullets[globalIdx]] : [];
+              var pos = curr.indexOf(bulletIdx);
+              if(pos >= 0) curr.splice(pos, 1);
+              else curr.push(bulletIdx);
+              state.selectedBullets[globalIdx] = curr;
+              chip.classList.toggle('selected', curr.includes(bulletIdx));
+              saveState();
+            };
+          } else {
+            chip.style.pointerEvents = 'none';
+          }
+          selectContainer.appendChild(chip);
+        });
+
+        body.appendChild(selectContainer);
+
+        if(!resolved){
+          var confirmBtn = document.createElement('button'); confirmBtn.className='fill-check-btn'; confirmBtn.textContent='Submit Selected Facts';
+          confirmBtn.onclick = function(){
+            var curr = state.selectedBullets[globalIdx] || [];
+            if(curr.length === 0){ showToast('Select at least one fact to submit.'); return; }
+            if('speechSynthesis' in window) window.speechSynthesis.cancel();
+            
+            var correctPicks = 0;
+            curr.forEach(function(bIdx){
+              if(item.bulletOptions[bIdx] && item.bulletOptions[bIdx].isCorrect) correctPicks++;
+            });
+
+            state.resolved[globalIdx] = true;
+            state.points += (correctPicks * 4);
+            saveState(); render(); autoAdvance(-1);
+          };
+          body.appendChild(confirmBtn);
+        }
+      }
+    }
+
+    wrap.appendChild(body); return wrap;
+  }
+
+  function render(){
+    if('speechSynthesis' in window) window.speechSynthesis.cancel();
+    isAudioPlaying = false;
+    var slot = document.getElementById('cardSlot'); slot.innerHTML = '';
+    if(state.idx < TOTAL - 1){
+      var behind = document.createElement('div'); behind.className = 'card behind'; slot.appendChild(behind);
+    }
+    var active = buildCard(state.idx); slot.appendChild(active);
+    updateStatsUI();
+    
+    var globalIdx = MODULES[currentModuleIdx].start + state.idx;
+    if(lastSpokenIdx !== globalIdx && !state.resolved[globalIdx]){
+      speakAuto(DECK[state.idx].q);
+      lastSpokenIdx = globalIdx;
+    }
+    startCardTimer();
+  }
+
+  /* Section Module Switching */
+  function switchModule(modIdx){
+    currentModuleIdx = modIdx;
+    state.moduleIdx = modIdx;
+    state.idx = 0;
+    DECK = ALL_DECK.slice(MODULES[currentModuleIdx].start, MODULES[currentModuleIdx].end);
+    TOTAL = DECK.length;
+    GRADED_TOTAL = DECK.filter(function(d){ return d.type!=='sa'; }).length;
+    
+    document.querySelectorAll('.sec-tab-btn').forEach(function(btn, i){
+      btn.classList.toggle('active', i === modIdx);
+    });
+
+    saveState();
+    render();
+    showToast('Switched to ' + MODULES[currentModuleIdx].title);
+  }
+  window.switchModule = switchModule;
+
+  /* Touch Gesture Navigation */
+  var touchStartX = 0, touchStartY = 0;
+  var stageEl = document.getElementById('stage');
+
+  stageEl.onpointerdown = function(e){
+    touchStartX = e.clientX;
+    touchStartY = e.clientY;
+  };
+
+  stageEl.onpointerup = function(e){
+    var diffX = e.clientX - touchStartX;
+    var diffY = e.clientY - touchStartY;
+    var globalIdx = MODULES[currentModuleIdx].start + state.idx;
+
+    if(Math.abs(diffX) > 50 || Math.abs(diffY) > 50){
+      if(Math.abs(diffX) > Math.abs(diffY)){
+        if(diffX < 0 && state.resolved[globalIdx] && state.idx < TOTAL - 1){
+          state.idx++; saveState(); render();
+        } else if(diffX > 0 && state.idx > 0 && state.settings.allowBack){
+          state.idx--; saveState(); render();
+        }
+      } else {
+        if(diffY < 0 && state.resolved[globalIdx] && state.idx < TOTAL - 1){
+          state.idx++; saveState(); render();
+        } else if(diffY > 0 && state.idx > 0 && state.settings.allowBack){
+          state.idx--; saveState(); render();
+        }
+      }
+    }
+  };
+
+  window.addEventListener('keydown', function(e){
+    var globalIdx = MODULES[currentModuleIdx].start + state.idx;
+    if(e.key === 'ArrowRight' || e.key === 'ArrowDown'){
+      if(state.resolved[globalIdx] && state.idx < TOTAL - 1){ state.idx++; saveState(); render(); }
+    } else if(e.key === 'ArrowLeft' || e.key === 'ArrowUp'){
+      if(state.idx > 0 && state.settings.allowBack){ state.idx--; saveState(); render(); }
+    }
+  });
+
+  document.getElementById('prevBtn').onclick = function(){
+    if(state.idx > 0 && state.settings.allowBack){ state.idx--; saveState(); render(); }
+  };
+  document.getElementById('nextBtn').onclick = function(){
+    var globalIdx = MODULES[currentModuleIdx].start + state.idx;
+    if(!state.resolved[globalIdx]) return;
+    if(state.idx < TOTAL - 1){ state.idx++; saveState(); render(); }
+    else { showComplete(); }
+  };
+
+  function setActiveTab(tabId){
+    document.querySelectorAll('.tabbar .tab-btn').forEach(function(b){ b.classList.remove('active'); });
+    if(tabId === 'tabQuiz' || tabId === 'rtabQuiz'){
+      var t1 = document.getElementById('tabQuiz'); if(t1) t1.classList.add('active');
+      var t2 = document.getElementById('rtabQuiz'); if(t2) t2.classList.add('active');
+    } else if(tabId === 'tabRevision' || tabId === 'rtabRevision'){
+      var r1 = document.getElementById('tabRevision'); if(r1) r1.classList.add('active');
+      var r2 = document.getElementById('rtabRevision'); if(r2) r2.classList.add('active');
+    }
+  }
+
+  document.getElementById('tabQuiz').onclick = document.getElementById('rtabQuiz').onclick = function(){
+    document.getElementById('reviewScreen').classList.remove('show');
+    setActiveTab('tabQuiz');
+  };
+
+  document.getElementById('tabRevision').onclick = document.getElementById('rtabRevision').onclick = function(){
+    openReviewScreen();
+  };
+
+  function openConfirmModal(){ document.getElementById('confirmModal').classList.add('show'); }
+  function closeConfirmModal(){ document.getElementById('confirmModal').classList.remove('show'); }
+
+  document.getElementById('tabReset').onclick = document.getElementById('rtabReset').onclick = document.getElementById('resetBtn').onclick = openConfirmModal;
+  document.getElementById('btnCancelReset').onclick = closeConfirmModal;
+  document.getElementById('btnConfirmReset').onclick = function(){
+    closeConfirmModal();
+    state.idx = 0; state.resolved.fill(false); state.answers.fill(null);
+    state.selectedBullets.fill([]);
+    state.points = 0; state.streak = 0; state.correctCount = 0;
+    lastSpokenIdx = -1;
+    saveState(); closeSettings(); document.getElementById('reviewScreen').classList.remove('show');
+    render(); showToast('Progress reset.');
+  };
+
+  function openSettings(){
+    document.getElementById('sheetBackdrop').classList.add('show');
+    document.getElementById('settingsSheet').classList.add('show');
+  }
+  function closeSettings(){
+    document.getElementById('sheetBackdrop').classList.remove('show');
+    document.getElementById('settingsSheet').classList.remove('show');
+  }
+  document.getElementById('topSettingsBtn').onclick = document.getElementById('reviewSettingsBtn').onclick = openSettings;
+  document.getElementById('sheetBackdrop').onclick = closeSettings;
+
+  var toggleBack = document.getElementById('toggleBack');
+  toggleBack.onclick = function(){
+    state.settings.allowBack = !state.settings.allowBack;
+    toggleBack.classList.toggle('on', state.settings.allowBack);
+    saveState(); updateStatsUI();
+  };
+
+  var toggleSfx = document.getElementById('toggleSfx');
+  toggleSfx.onclick = function(){
+    state.settings.sfx = !state.settings.sfx;
+    toggleSfx.classList.toggle('on', state.settings.sfx);
+    saveState();
+  };
+
+  var toggleSound = document.getElementById('toggleSound');
+  toggleSound.onclick = function(){
+    state.settings.sound = !state.settings.sound;
+    toggleSound.classList.toggle('on', state.settings.sound);
+    saveState();
+  };
+
+  var toggleTimer = document.getElementById('toggleTimer');
+  var timerSecRow = document.getElementById('timerSecRow');
+  toggleTimer.onclick = function(){
+    state.settings.timerEnabled = !state.settings.timerEnabled;
+    toggleTimer.classList.toggle('on', state.settings.timerEnabled);
+    timerSecRow.style.display = state.settings.timerEnabled ? 'flex' : 'none';
+    saveState();
+    startCardTimer();
+  };
+  toggleTimer.classList.toggle('on', state.settings.timerEnabled);
+  timerSecRow.style.display = state.settings.timerEnabled ? 'flex' : 'none';
+
+  var timerSecSelect = document.getElementById('timerSecSelect');
+  if(state.settings.timerSec) timerSecSelect.value = state.settings.timerSec;
+  timerSecSelect.onchange = function(){
+    state.settings.timerSec = parseInt(this.value, 10);
+    saveState(); startCardTimer();
+  };
+
+  document.getElementById('openPrintBtnModal').onclick = function(){
+    closeSettings();
+    document.getElementById('printModal').classList.add('show');
+  };
+  document.getElementById('btnPrintCancel').onclick = function(){
+    document.getElementById('printModal').classList.remove('show');
+  };
+  document.getElementById('btnPrintWithAns').onclick = function(){ triggerPrint(true); };
+  document.getElementById('btnPrintBlank').onclick = function(){ triggerPrint(false); };
+
+  function triggerPrint(withAnswers){
+    document.getElementById('printModal').classList.remove('show');
+    var container = document.getElementById('printSheet');
+    var html = '<div class="ps-title">Food and Health — 5th Grade Science Worksheet</div>';
+    html += '<div class="ps-sub">Theme 3 · Food and Health — ' + (withAnswers ? 'Answer Key Included' : 'Blank Practice Sheet') + '</div>';
+    
+    var currentSec = '';
+    ALL_DECK.forEach(function(item, i){
+      if(item.section !== currentSec){
+        currentSec = item.section;
+        html += '<div class="ps-section-head">' + currentSec + '</div>';
+      }
+      html += '<div class="ps-item"><p class="ps-q"><span class="ps-num">Q' + (i+1) + '.</span> ' + item.q + '</p>';
+      
+      if(item.type === 'match1'){
+        html += '<div class="ps-options"><b>Choices:</b> ' + MATCH_NUTRIENTS.join(' | ') + '</div>';
+      } else if(item.type === 'match2'){
+        html += '<div class="ps-options"><b>Choices:</b> ' + MATCH_DEFICIENCY.join(' | ') + '</div>';
+      }
+
+      if(withAnswers){
+        var ans = '';
+        if(item.type==='mcq') ans = item.options[item.correct];
+        else if(item.type==='tf') ans = item.answer ? 'True' : 'False';
+        else if(item.type==='fill') ans = item.answer;
+        else if(item.type==='match1') ans = MATCH_NUTRIENTS[item.correct];
+        else if(item.type==='match2') ans = MATCH_DEFICIENCY[item.correct];
+        else if(item.type==='sa') {
+          ans = '<ol>';
+          item.bulletOptions.filter(function(b){ return b.isCorrect; }).forEach(function(b){ ans += '<li>' + b.text.replace(/^\d+\.\s*/, '') + '</li>'; });
+          ans += '</ol>';
+        }
+        html += '<div class="ps-ans">Answer: ' + ans + '</div>';
+      } else {
+        html += '<div class="ps-line">Answer: ________________________________________________</div>';
+      }
+      html += '</div>';
+    });
+    container.innerHTML = html;
+    setTimeout(function(){ window.print(); }, 50);
+  }
+
+  var reviewPlayIndex = 0;
+  var isReviewPlaying = false;
+
+  function updateListenAllBtnUI(){
+    var icon = document.getElementById('rplayIcon');
+    var text = document.getElementById('rplayText');
+    if(isReviewPlaying){
+      icon.innerHTML = '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>';
+      text.textContent = 'Pause';
+    } else {
+      icon.innerHTML = '<polygon points="5 3 19 12 5 21 5 3"></polygon>';
+      text.textContent = 'Listen All';
+    }
+  }
+
+  function updateRevisionAnsToggleUI(){
+    var btn = document.getElementById('revAnsToggleBtn');
+    var text = document.getElementById('revAnsText');
+    var body = document.getElementById('reviewBody');
+
+    if(showRevisionAnswers){
+      body.classList.remove('answers-hidden');
+      btn.classList.remove('hidden-mode');
+      document.getElementById('revAnsIcon').innerHTML = EYE_OPEN_SVG;
+      text.textContent = 'Hide Answers';
+    } else {
+      body.classList.add('answers-hidden');
+      btn.classList.add('hidden-mode');
+      document.getElementById('revAnsIcon').innerHTML = EYE_OFF_SVG;
+      text.textContent = 'Show Answers';
+    }
+  }
+
+  document.getElementById('revAnsToggleBtn').onclick = function(){
+    showRevisionAnswers = !showRevisionAnswers;
+    updateRevisionAnsToggleUI();
+  };
+
+  function openReviewScreen(){
+    if(isReviewPlaying){
+      window.speechSynthesis.cancel();
+      isReviewPlaying = false;
+      updateListenAllBtnUI();
+    }
+    setActiveTab('tabRevision');
+    var body = document.getElementById('reviewBody'); body.innerHTML = '';
+    
+    DECK.forEach(function(item, i){
+      var card = document.createElement('div'); card.className = 'review-item'; card.id = 'rev-item-' + i;
+      var qEl = document.createElement('div'); qEl.className = 'ri-q';
+      qEl.innerHTML = '<span class="ri-num">' + (i+1) + '</span><span>' + item.q + '</span>';
+      
+      var speakBtn = document.createElement('button'); speakBtn.className = 'ri-speak';
+      speakBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon></svg>';
+      speakBtn.onclick = function(){
+        var t = item.q;
+        if(showRevisionAnswers){
+          var ansText = '';
+          if(item.type==='mcq') ansText = item.options[item.correct];
+          else if(item.type==='tf') ansText = item.answer ? 'True' : 'False';
+          else if(item.type==='fill') ansText = item.answer;
+          else if(item.type==='match1') ansText = item.term + ' matches ' + MATCH_NUTRIENTS[item.correct];
+          else if(item.type==='match2') ansText = item.term + ' matches ' + MATCH_DEFICIENCY[item.correct];
+          else if(item.type==='sa') ansText = item.bulletOptions.filter(function(b){ return b.isCorrect; }).map(function(b){ return b.text; }).join('. ');
+          t += '. Answer: ' + ansText;
+        }
+        togglePlayPauseText(t, speakBtn);
+      };
+      qEl.appendChild(speakBtn);
+
+      var revealHint = document.createElement('div');
+      revealHint.className = 'ri-reveal-hint';
+      revealHint.innerHTML = '👁️ Tap to reveal answer';
+      revealHint.onclick = function(){ card.classList.toggle('revealed'); };
+      
+      var ansEl = document.createElement('div'); ansEl.className = 'ri-ans';
+      var ansText = '';
+      if(item.type==='mcq') ansText = item.options[item.correct];
+      else if(item.type==='tf') ansText = item.answer ? 'True' : 'False';
+      else if(item.type==='fill') ansText = item.answer;
+      else if(item.type==='match1') ansText = item.term + ' → ' + MATCH_NUTRIENTS[item.correct];
+      else if(item.type==='match2') ansText = item.term + ' → ' + MATCH_DEFICIENCY[item.correct];
+      else if(item.type==='sa') {
+        ansText = '<ol>';
+        item.bulletOptions.filter(function(b){ return b.isCorrect; }).forEach(function(b){ ansText += '<li>' + b.text.replace(/^\d+\.\s*/, '') + '</li>'; });
+        ansText += '</ol>';
+      }
+
+      ansEl.innerHTML = '<span>✔️ <b>Answer:</b></span> ' + ansText;
+      card.appendChild(qEl);
+      card.appendChild(revealHint);
+      card.appendChild(ansEl);
+      body.appendChild(card);
+    });
+
+    updateRevisionAnsToggleUI();
+    document.getElementById('reviewScreen').classList.add('show');
+  }
+
+  document.getElementById('rtabPlay').onclick = function(){
+    if(isReviewPlaying){
+      window.speechSynthesis.cancel();
+      isReviewPlaying = false;
+      updateListenAllBtnUI();
+    } else {
+      isReviewPlaying = true;
+      reviewPlayIndex = 0;
+      updateListenAllBtnUI();
+      playNextReviewItem();
+    }
+  };
+
+  function playNextReviewItem(){
+    if(!isReviewPlaying || reviewPlayIndex >= TOTAL){
+      isReviewPlaying = false;
+      updateListenAllBtnUI();
+      return;
+    }
+    var item = DECK[reviewPlayIndex];
+    var el = document.getElementById('rev-item-' + reviewPlayIndex);
+    if(el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    
+    var textToSpeak = item.q;
+    if(showRevisionAnswers){
+      var ansText = '';
+      if(item.type==='mcq') ansText = item.options[item.correct];
+      else if(item.type==='tf') ansText = item.answer ? 'True' : 'False';
+      else if(item.type==='fill') ansText = item.answer;
+      else if(item.type==='match1') ansText = item.term + ' matches ' + MATCH_NUTRIENTS[item.correct];
+      else if(item.type==='match2') ansText = item.term + ' matches ' + MATCH_DEFICIENCY[item.correct];
+      else if(item.type==='sa') ansText = item.bulletOptions.filter(function(b){ return b.isCorrect; }).map(function(b){ return b.text; }).join('. ');
+      textToSpeak += '. Answer: ' + ansText;
+    }
+
+    var u = new SpeechSynthesisUtterance(cleanSpeechText(textToSpeak));
+    var activeV = getActiveVoice();
+    if(activeV) u.voice = activeV;
+    u.onend = u.onerror = function(){
+      if(!isReviewPlaying) return;
+      reviewPlayIndex++;
+      setTimeout(playNextReviewItem, 400);
+    };
+    window.speechSynthesis.speak(u);
+  }
+
+  // CANVAS HANDWRITING PAD
+  var hwCanvas = document.getElementById('hwCanvas');
+  var hwCtx = null;
+  var isDrawing = false; var lastX = 0, lastY = 0;
+  var hwUndoStack = [];
+  var hwRedoStack = [];
+
+  function saveCanvasState(){
+    if(!hwCtx) return;
+    hwUndoStack.push(hwCtx.getImageData(0, 0, hwCanvas.width, hwCanvas.height));
+    if(hwUndoStack.length > 25) hwUndoStack.shift();
+  }
+
+  function resizeCanvasToFullScreen(){
+    var wrap = document.getElementById('hwCanvasWrap');
+    hwCanvas.width = wrap.clientWidth || window.innerWidth;
+    hwCanvas.height = wrap.clientHeight || window.innerHeight;
+    if(hwCtx){
+      hwCtx.strokeStyle = '#1c1c1e';
+      hwCtx.lineWidth = 3.5;
+      hwCtx.lineCap = 'round';
+      hwCtx.lineJoin = 'round';
+    }
+  }
+
+  function openHwPad(){
+    document.getElementById('hwOverlay').classList.add('show');
+    resizeCanvasToFullScreen();
+    hwCtx = hwCanvas.getContext('2d');
+    hwCtx.strokeStyle = '#1c1c1e'; hwCtx.lineWidth = 3.5; hwCtx.lineCap = 'round'; hwCtx.lineJoin = 'round';
+    hwUndoStack = []; hwRedoStack = [];
+    saveCanvasState();
+  }
+
+  document.getElementById('floatingPadBtn').onclick = openHwPad;
+  document.getElementById('hwClose').onclick = function(){ document.getElementById('hwOverlay').classList.remove('show'); };
+  
+  document.getElementById('hwClear').onclick = function(){
+    if(!hwCtx) return;
+    saveCanvasState();
+    hwCtx.clearRect(0, 0, hwCanvas.width, hwCanvas.height);
+    hwRedoStack = [];
+  };
+
+  document.getElementById('hwUndo').onclick = function(){
+    if(!hwCtx || hwUndoStack.length <= 1) return;
+    var currentState = hwUndoStack.pop();
+    hwRedoStack.push(currentState);
+    var prevState = hwUndoStack[hwUndoStack.length - 1];
+    hwCtx.putImageData(prevState, 0, 0);
+  };
+
+  document.getElementById('hwRedo').onclick = function(){
+    if(!hwCtx || hwRedoStack.length === 0) return;
+    var nextState = hwRedoStack.pop();
+    hwUndoStack.push(nextState);
+    hwCtx.putImageData(nextState, 0, 0);
+  };
+
+  document.getElementById('hwSave').onclick = function(){
+    if(!hwCtx) return;
+    showToast('Handwriting saved!');
+    document.getElementById('hwOverlay').classList.remove('show');
+  };
+
+  hwCanvas.onpointerdown = function(e){
+    isDrawing = true; var rect = hwCanvas.getBoundingClientRect();
+    lastX = e.clientX - rect.left; lastY = e.clientY - rect.top;
+    saveCanvasState();
+    hwRedoStack = [];
+  };
+  hwCanvas.onpointermove = function(e){
+    if(!isDrawing) return;
+    var rect = hwCanvas.getBoundingClientRect();
+    var x = e.clientX - rect.left, y = e.clientY - rect.top;
+    hwCtx.beginPath(); hwCtx.moveTo(lastX, lastY); hwCtx.lineTo(x, y); hwCtx.stroke();
+    lastX = x; lastY = y;
+  };
+  hwCanvas.onpointerup = function(){ isDrawing = false; };
+
+  document.querySelectorAll('.hw-color').forEach(function(btn){
+    btn.onclick = function(){
+      document.querySelectorAll('.hw-color').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active'); hwCtx.strokeStyle = btn.dataset.color;
+    };
+  });
+
+  function showComplete(){
+    clearInterval(timerInterval);
+    var modStart = MODULES[currentModuleIdx].start;
+    var modEnd = MODULES[currentModuleIdx].end;
+    var correctInMod = 0;
+    for(var i = modStart; i < modEnd; i++){
+      if(state.correctFlags[i]) correctInMod++;
+    }
+
+    var pct = Math.round((correctInMod/GRADED_TOTAL)*100);
+    document.getElementById('csScore').textContent = correctInMod + '/' + GRADED_TOTAL;
+    document.getElementById('csAccuracy').textContent = pct + '%';
+    document.getElementById('csPoints').textContent = state.points;
+    document.getElementById('csStreak').textContent = state.bestStreak;
+
+    var emoji, title, sub;
+    if(pct >= 90){ emoji = '🏆'; title = 'Module Mastered!'; sub = 'Outstanding job! You are ready for the next module.'; }
+    else if(pct >= 70){ emoji = '🎉'; title = 'Great Performance!'; sub = 'Solid score — review tricky questions in Revision mode.'; }
+    else if(pct >= 50){ emoji = '💪'; title = 'Good Progress!'; sub = 'Keep practicing to boost your accuracy and streak!'; }
+    else { emoji = '📘'; title = 'Keep Learning!'; sub = 'Try reviewing the revision guide and run this module back.'; }
+    document.getElementById('completeEmoji').textContent = emoji;
+    document.getElementById('completeTitle').textContent = title;
+    document.getElementById('completeSub').textContent = sub;
+
+    var replayBtn = document.getElementById('replayBtn');
+    if(currentModuleIdx < MODULES.length - 1){
+      replayBtn.textContent = 'Play Next Module (' + (currentModuleIdx + 2) + '/3)';
+      replayBtn.onclick = function(){
+        document.getElementById('completeScreen').classList.remove('show');
+        switchModule(currentModuleIdx + 1);
+      };
+    } else {
+      replayBtn.textContent = 'Play Module 1 Again';
+      replayBtn.onclick = function(){
+        document.getElementById('completeScreen').classList.remove('show');
+        switchModule(0);
+      };
+    }
+
+    document.getElementById('completeScreen').classList.add('show');
+  }
+
+  render();
+
+})();
+
+</script>
+</body>
+</html>
